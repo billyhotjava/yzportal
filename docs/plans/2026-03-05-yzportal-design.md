@@ -19,7 +19,8 @@ Build a modern, futuristic company portal website for an AI technology company (
 - **Animation:** Framer Motion + GSAP (ScrollTrigger)
 - **3D:** Three.js via React Three Fiber (@react-three/fiber + @react-three/drei)
 - **i18n:** next-intl (route-level `/zh` and `/en`)
-- **Deployment:** Vercel or Cloudflare Pages
+- **Deployment:** Nginx static hosting on cloud server (Next.js static export)
+- **Database:** None for V1.0 (all content in code/JSON, CMS can be added later)
 
 ### Project Structure
 ```
@@ -121,8 +122,14 @@ src/
 - **Tablet:** Simplified 3D, core animations preserved
 - **Mobile:** Three.js 3D disabled, replaced with static gradients; basic Framer Motion animations retained
 
+## Deployment Architecture
+- **Build:** `next build` with static export (`output: 'export'`)
+- **Server:** Nginx serving static files from build output
+- **HTTPS:** Let's Encrypt / certbot for SSL certificates
+- **Nginx config:** gzip compression, cache headers, SPA fallback routing
+
 ## Non-Functional Requirements
-- SEO optimized (Next.js SSR/SSG)
+- SEO optimized (Next.js SSG with static export)
 - Performance: Lighthouse score > 80 on desktop
 - Accessibility: basic ARIA labels, keyboard navigation
 - Mobile-first responsive design with progressive enhancement for desktop 3D
