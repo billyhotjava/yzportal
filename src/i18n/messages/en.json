@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "technology": "Technology",
+    "cases": "Cases",
+    "about": "About",
+    "startDemo": "Start Demo"
+  },
+  "hero": {
+    "title": "Build Your Enterprise AI Brain",
+    "subtitle": "Agent-native platform for automation, data intelligence, and enterprise AI.",
+    "cta1": "Start Demo",
+    "cta2": "View Platform"
+  },
+  "products": {
+    "sectionTitle": "Our Products",
+    "automation": {
+      "title": "AI Automation",
+      "description": "Automate complex business workflows with intelligent agents that learn and adapt."
+    },
+    "agent": {
+      "title": "AI Agent",
+      "description": "Deploy autonomous agents powered by LLMs to handle enterprise tasks end-to-end."
+    },
+    "copilot": {
+      "title": "Enterprise Copilot",
+      "description": "AI-powered assistant that understands your business context and boosts team productivity."
+    }
+  },
+  "technology": {
+    "sectionTitle": "Technology",
+    "subtitle": "Built on cutting-edge AI infrastructure",
+    "items": {
+      "multiAgent": "Multi-Agent",
+      "rag": "RAG",
+      "llm": "LLM",
+      "dataLake": "Data Lake",
+      "workflow": "Workflow"
+    }
+  },
+  "cases": {
+    "sectionTitle": "Case Studies",
+    "subtitle": "Trusted by industry leaders",
+    "manufacturing": {
+      "title": "Smart Manufacturing",
+      "description": "AI-driven quality inspection and production optimization for leading manufacturers."
+    },
+    "energy": {
+      "title": "Energy Intelligence",
+      "description": "Predictive maintenance and energy optimization across distributed infrastructure."
+    },
+    "research": {
+      "title": "Research Institute",
+      "description": "Accelerating scientific discovery with AI-powered data analysis and knowledge graphs."
+    }
+  },
+  "cta": {
+    "title": "Ready to Build with AI?",
+    "subtitle": "Start your enterprise AI journey today.",
+    "button": "Start Building"
+  },
+  "about": {
+    "title": "About Us",
+    "mission": "Our Mission",
+    "missionText": "Empowering enterprises with AI-native solutions that transform how organizations operate, innovate, and grow.",
+    "contact": "Contact Us"
+  },
+  "footer": {
+    "copyright": "\u00a9 2026 YZCloud. All rights reserved.",
+    "products": "Products",
+    "technology": "Technology",
+    "company": "Company"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "home": "\u9996\u9875",
+    "products": "\u4ea7\u54c1",
+    "technology": "\u6280\u672f",
+    "cases": "\u6848\u4f8b",
+    "about": "\u5173\u4e8e",
+    "startDemo": "\u7533\u8bf7\u6f14\u793a"
+  },
+  "hero": {
+    "title": "\u6784\u5efa\u4f01\u4e1a AI \u5927\u8111",
+    "subtitle": "Agent \u539f\u751f\u5e73\u53f0\uff0c\u8d4b\u80fd\u81ea\u52a8\u5316\u3001\u6570\u636e\u667a\u80fd\u4e0e\u4f01\u4e1a AI\u3002",
+    "cta1": "\u7533\u8bf7\u6f14\u793a",
+    "cta2": "\u67e5\u770b\u5e73\u53f0"
+  },
+  "products": {
+    "sectionTitle": "\u4ea7\u54c1\u4e0e\u670d\u52a1",
+    "automation": {
+      "title": "AI \u81ea\u52a8\u5316",
+      "description": "\u901a\u8fc7\u667a\u80fd Agent \u81ea\u52a8\u5316\u590d\u6742\u4e1a\u52a1\u6d41\u7a0b\uff0c\u6301\u7eed\u5b66\u4e60\u4e0e\u4f18\u5316\u3002"
+    },
+    "agent": {
+      "title": "AI Agent",
+      "description": "\u90e8\u7f72\u57fa\u4e8e\u5927\u6a21\u578b\u7684\u81ea\u4e3b Agent\uff0c\u7aef\u5230\u7aef\u5904\u7406\u4f01\u4e1a\u4efb\u52a1\u3002"
+    },
+    "copilot": {
+      "title": "\u4f01\u4e1a Copilot",
+      "description": "\u7406\u89e3\u4e1a\u52a1\u4e0a\u4e0b\u6587\u7684 AI \u52a9\u624b\uff0c\u5168\u9762\u63d0\u5347\u56e2\u961f\u751f\u4ea7\u529b\u3002"
+    }
+  },
+  "technology": {
+    "sectionTitle": "\u6838\u5fc3\u6280\u672f",
+    "subtitle": "\u57fa\u4e8e\u524d\u6cbf AI \u57fa\u7840\u8bbe\u65bd\u6784\u5efa",
+    "items": {
+      "multiAgent": "\u591a\u667a\u80fd\u4f53",
+      "rag": "RAG",
+      "llm": "\u5927\u8bed\u8a00\u6a21\u578b",
+      "dataLake": "\u6570\u636e\u6e56",
+      "workflow": "\u5de5\u4f5c\u6d41"
+    }
+  },
+  "cases": {
+    "sectionTitle": "\u5ba2\u6237\u6848\u4f8b",
+    "subtitle": "\u884c\u4e1a\u9886\u519b\u4f01\u4e1a\u7684\u4fe1\u8d56\u4e4b\u9009",
+    "manufacturing": {
+      "title": "\u667a\u80fd\u5236\u9020",
+      "description": "AI \u9a71\u52a8\u7684\u8d28\u91cf\u68c0\u6d4b\u4e0e\u751f\u4ea7\u4f18\u5316\uff0c\u670d\u52a1\u5934\u90e8\u5236\u9020\u4f01\u4e1a\u3002"
+    },
+    "energy": {
+      "title": "\u80fd\u6e90\u667a\u80fd",
+      "description": "\u5206\u5e03\u5f0f\u57fa\u7840\u8bbe\u65bd\u7684\u9884\u6d4b\u6027\u7ef4\u62a4\u4e0e\u80fd\u6e90\u4f18\u5316\u3002"
+    },
+    "research": {
+      "title": "\u79d1\u7814\u673a\u6784",
+      "description": "AI \u9a71\u52a8\u7684\u6570\u636e\u5206\u6790\u4e0e\u77e5\u8bc6\u56fe\u8c31\uff0c\u52a0\u901f\u79d1\u5b66\u53d1\u73b0\u3002"
+    }
+  },
+  "cta": {
+    "title": "\u51c6\u5907\u597d\u7528 AI \u6784\u5efa\u672a\u6765\u4e86\u5417\uff1f",
+    "subtitle": "\u7acb\u5373\u5f00\u542f\u4f01\u4e1a AI \u4e4b\u65c5\u3002",
+    "button": "\u5f00\u59cb\u6784\u5efa"
+  },
+  "about": {
+    "title": "\u5173\u4e8e\u6211\u4eec",
+    "mission": "\u6211\u4eec\u7684\u4f7f\u547d",
+    "missionText": "\u4ee5 AI \u539f\u751f\u89e3\u51b3\u65b9\u6848\u8d4b\u80fd\u4f01\u4e1a\uff0c\u53d8\u9769\u7ec4\u7ec7\u7684\u8fd0\u8425\u3001\u521b\u65b0\u4e0e\u589e\u957f\u65b9\u5f0f\u3002",
+    "contact": "\u8054\u7cfb\u6211\u4eec"
+  },
+  "footer": {
+    "copyright": "\u00a9 2026 YZCloud. \u4fdd\u7559\u6240\u6709\u6743\u5229\u3002",
+    "products": "\u4ea7\u54c1",
+    "technology": "\u6280\u672f",
+    "company": "\u516c\u53f8"
+  }
+}
