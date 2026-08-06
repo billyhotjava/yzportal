@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { NextIntlClientProvider } from "next-intl";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
-
-const meta: Record<string, { title: string; description: string }> = {
-  zh: {
-    title: "YZCloud - 企业 AI Agent 平台",
-    description: "Agent 原生平台，赋能自动化、数据智能与企业 AI。构建企业 AI 大脑。",
-  },
-  en: {
-    title: "YZCloud - Enterprise AI Agent Platform",
-    description: "Agent-native platform for automation, data intelligence, and enterprise AI. Build your enterprise AI brain.",
-  },
-};
 
 export async function generateMetadata({
   params,
@@ -22,13 +12,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const m = meta[locale] ?? meta.zh;
+  const t = await getTranslations({ locale, namespace: "hero" });
   return {
-    title: { default: m.title, template: `%s | YZCloud` },
-    description: m.description,
+    title: {
+      default: "YZCloud",
+      template: `%s | YZCloud`,
+    },
+    description: t("subtitle"),
     openGraph: {
-      title: m.title,
-      description: m.description,
       siteName: "YZCloud",
       type: "website",
     },
@@ -43,9 +34,11 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
+  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
     notFound();
   }
+
+  setRequestLocale(locale);
 
   const messages = (await import(`@/i18n/messages/${locale}.json`)).default;
 

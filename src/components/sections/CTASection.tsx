@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
@@ -36,9 +37,12 @@ export default function CTASection() {
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
         >
-          <button className="px-10 py-4 bg-accent-blue hover:bg-accent-purple rounded-full font-medium text-lg transition-colors">
+          <Link
+            href="#contact"
+            className="inline-block px-10 py-4 bg-accent-blue hover:bg-accent-purple rounded-full font-medium text-lg transition-colors"
+          >
             {t("button")}
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>

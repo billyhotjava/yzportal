@@ -7,12 +7,13 @@ import { motion } from "framer-motion";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MobileMenu from "./MobileMenu";
 
-const navItems = ["home", "products", "technology", "cases", "about"] as const;
+const navItems = ["home", "products", "services", "industries", "cases", "about"] as const;
 
 const navPaths: Record<string, string> = {
   home: "",
   products: "/products",
-  technology: "/technology",
+  services: "/services",
+  industries: "/industries",
   cases: "/cases",
   about: "/about",
 };
@@ -35,7 +36,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
           {navItems.map((item) => (
             <Link
               key={item}
@@ -47,20 +48,21 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <LanguageSwitcher />
           <Link
             href={`/${locale}#contact`}
             className="px-4 py-2 text-sm bg-accent-blue hover:bg-accent-purple rounded-full transition-colors"
           >
-            {t("startDemo")}
+            {t("contactUs")}
           </Link>
         </div>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden text-foreground"
+          className="lg:hidden text-foreground"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             {mobileOpen ? (

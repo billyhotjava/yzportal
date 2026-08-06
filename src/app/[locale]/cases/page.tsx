@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
+import Icon from "@/components/ui/Icon";
+import ContactSection from "@/components/sections/ContactSection";
 
 const industries = ["all", "manufacturing", "energy", "research"] as const;
 
@@ -10,38 +12,20 @@ const caseStudies = [
   {
     key: "manufacturing",
     industry: "manufacturing",
-    icon: "🏭",
-    client: "Top 500 Manufacturing Group",
-    scenario: "AI-powered visual quality inspection on production lines",
-    results: [
-      { label: "Defect Detection Rate", value: "99.5%" },
-      { label: "Inspection Speed", value: "3x faster" },
-      { label: "Annual Savings", value: "$2M+" },
-    ],
+    icon: "factory",
+    gradient: "from-accent-purple to-accent-violet",
   },
   {
     key: "energy",
     industry: "energy",
-    icon: "⚡",
-    client: "National Energy Corporation",
-    scenario: "Predictive maintenance for distributed power grid infrastructure",
-    results: [
-      { label: "Downtime Reduction", value: "40%" },
-      { label: "Maintenance Cost", value: "-35%" },
-      { label: "Equipment Lifespan", value: "+25%" },
-    ],
+    icon: "zap",
+    gradient: "from-accent-cyan to-accent-green",
   },
   {
     key: "research",
     industry: "research",
-    icon: "🔬",
-    client: "National Research Institute",
-    scenario: "AI-accelerated literature analysis and knowledge graph construction",
-    results: [
-      { label: "Analysis Speed", value: "10x faster" },
-      { label: "Knowledge Coverage", value: "95%+" },
-      { label: "Research Output", value: "+60%" },
-    ],
+    icon: "flask",
+    gradient: "from-accent-blue to-accent-purple",
   },
 ];
 
@@ -49,9 +33,10 @@ export default function CasesPage() {
   const t = useTranslations("cases");
   const [filter, setFilter] = useState<string>("all");
 
-  const filtered = filter === "all"
-    ? caseStudies
-    : caseStudies.filter((c) => c.industry === filter);
+  const filtered =
+    filter === "all"
+      ? caseStudies
+      : caseStudies.filter((c) => c.industry === filter);
 
   return (
     <div className="pt-24 pb-32">
@@ -69,11 +54,11 @@ export default function CasesPage() {
           transition={{ delay: 0.1 }}
           className="text-muted text-center text-lg mb-12"
         >
-          {t("subtitle")}
+          {t("sectionSubtitle")}
         </motion.p>
 
         {/* Filter tabs */}
-        <div className="flex justify-center gap-3 mb-16">
+        <div className="flex justify-center gap-3 mb-16 flex-wrap">
           {industries.map((ind) => (
             <button
               key={ind}
@@ -84,7 +69,7 @@ export default function CasesPage() {
                   : "bg-white/5 text-muted hover:text-foreground"
               }`}
             >
-              {ind === "all" ? "All" : t(`${ind}.title`)}
+              {ind === "all" ? t("all") : t(`${ind}.title`)}
             </button>
           ))}
         </div>
@@ -102,17 +87,29 @@ export default function CasesPage() {
               <motion.div
                 key={c.key}
                 layout
-                className="p-8 rounded-2xl bg-card glow-border"
+                className="p-8 rounded-2xl bg-card glow-border flex flex-col"
               >
-                <div className="text-4xl mb-4">{c.icon}</div>
+                <div
+                  className={`w-12 h-12 mb-5 rounded-xl bg-gradient-to-br ${c.gradient} flex items-center justify-center`}
+                >
+                  <Icon name={c.icon} />
+                </div>
                 <h3 className="text-xl font-bold mb-2">{t(`${c.key}.title`)}</h3>
-                <p className="text-sm text-muted mb-2">{c.client}</p>
-                <p className="text-muted text-sm leading-relaxed mb-6">{c.scenario}</p>
-                <div className="space-y-3 border-t border-white/10 pt-4">
-                  {c.results.map((r, j) => (
-                    <div key={j} className="flex justify-between items-center">
-                      <span className="text-sm text-muted">{r.label}</span>
-                      <span className="text-sm font-bold gradient-text">{r.value}</span>
+                <p className="text-sm text-muted mb-2">{t(`${c.key}.client`)}</p>
+                <p className="text-muted text-sm leading-relaxed mb-6">
+                  {t(`${c.key}.scenario`)}
+                </p>
+                <div className="space-y-2.5 border-t border-white/10 pt-4 mt-auto">
+                  {[0, 1, 2].map((j) => (
+                    <div
+                      key={j}
+                      className="flex items-start gap-2 text-sm text-muted"
+                    >
+                      <Icon
+                        name="check"
+                        className="w-4 h-4 mt-0.5 shrink-0 text-accent-green"
+                      />
+                      {t(`${c.key}.outcomes.${j}`)}
                     </div>
                   ))}
                 </div>
@@ -121,6 +118,7 @@ export default function CasesPage() {
           </motion.div>
         </AnimatePresence>
       </div>
+      <ContactSection />
     </div>
   );
 }

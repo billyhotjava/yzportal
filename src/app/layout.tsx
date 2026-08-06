@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { getLocale } from "next-intl/server";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "YZCloud - Enterprise AI Agent Platform",
-  description: "Agent-native platform for automation, data intelligence, and enterprise AI",
+  title: "YZCloud - 数据治理与 AI 智能体平台",
+  description: "DTS 数据治理平台、AI 智能体平台与 FDE 全栈数字化咨询，服务能源、科研院所与制造业等垂直行业。",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
-    <html lang="en" className="dark">
+    <html lang={locale} className="dark">
       <body className={`${inter.className} bg-background text-foreground antialiased`}>
         {children}
       </body>
