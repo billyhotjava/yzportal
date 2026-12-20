@@ -4,7 +4,7 @@ import { sitePaths } from "@/content/navigation";
 
 const BASE_URL = "https://www.yuzhicloud.com";
 
-const paths = sitePaths;
+const paths = [...sitePaths, "/cases"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

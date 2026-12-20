@@ -2,17 +2,45 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
-import { getNavigation } from "@/content/navigation";
-import BrandLogo from "./BrandLogo";
+import ColorBar from "./ColorBar";
+import { navItems } from "./nav";
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const tNav = useTranslations("nav");
   const locale = useLocale();
-  const groups = getNavigation(locale).filter((group) => group.id !== "home");
+
   const icp = t("icp");
-  return <footer className="border-t border-accent-blue/10 bg-accent-blue/5"><div className="mx-auto max-w-7xl px-6 py-12">
-    <div className="mb-10 flex flex-wrap items-center justify-between gap-5 border-b border-accent-blue/10 pb-8"><div><Link href={`/${locale}`} className="inline-block"><BrandLogo className="h-14 w-auto sm:h-16" /></Link><p className="mt-3 text-sm text-muted">{t("tagline")}</p></div><Link href={`/${locale}/contact`} className="text-sm font-semibold text-accent-blue">{locale === "en" ? "Contact & Request a Demo →" : "联系与预约演示 →"}</Link></div>
-    <nav aria-label={locale === "en" ? "Footer navigation" : "页脚导航"} className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-3 xl:grid-cols-6">{groups.map((group) => <div key={group.id}><h2 className="mb-4 text-sm font-semibold"><Link href={`/${locale}${group.path}`}>{group.title}</Link></h2><ul className="space-y-3 text-xs leading-6 text-muted">{(group.children ?? [{ title: locale === "en" ? "Company & Mission" : "公司与使命", path: "/about" }, { title: t("contact"), path: "/contact" }]).map((item) => <li key={item.path}><Link href={`/${locale}${item.path}`} className="hover:text-accent-blue">{item.title}</Link></li>)}</ul></div>)}</nav>
-    <div className="mt-12 border-t border-accent-blue/10 pt-7 text-center text-xs leading-7 text-muted"><p>{t("copyright")}</p>{icp && <p className="mt-2">{icp}</p>}</div>
-  </div></footer>;
+
+  return (
+    <footer className="bg-navy text-white/70">
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <div>
+            <div className="text-lg font-bold text-white mb-2">YZCloud</div>
+            <p className="text-sm mb-4">{t("tagline")}</p>
+            <ColorBar />
+          </div>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {navItems.slice(1).map((item) => (
+              <Link
+                key={item.key}
+                href={`/${locale}${item.path}`}
+                className="hover:text-white transition-colors"
+              >
+                {tNav(item.key)}
+              </Link>
+            ))}
+            <Link href={`/${locale}#contact`} className="hover:text-white transition-colors">
+              {tNav("contactUs")}
+            </Link>
+          </nav>
+        </div>
+        <div className="mt-10 pt-6 border-t border-white/10 text-xs text-white/50 flex flex-col sm:flex-row gap-2 sm:justify-between">
+          <p>{t("copyright")}</p>
+          {icp && <p>{icp}</p>}
+        </div>
+      </div>
+    </footer>
+  );
 }

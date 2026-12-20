@@ -17,7 +17,7 @@ export default function LanguageSwitcher() {
   return (
     <button
       onClick={() => switchLocale(locale === "zh" ? "en" : "zh")}
-      className="px-3 py-1 text-sm border border-accent-blue/25 rounded-full text-muted hover:text-foreground hover:border-accent-blue transition-colors"
+      className="px-3 py-1 text-sm border border-line rounded-full text-muted hover:text-primary hover:border-primary transition-colors"
     >
       {locale === "zh" ? "EN" : "中文"}
     </button>

@@ -3,11 +3,11 @@ import { Inter } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "yuzhicloud - AI 原生研发，工程化交付",
-  description: "100% AI 编写自研产品代码，以成熟需求、架构、敏捷与 DevOps 工程体系驱动，持续构建 DTS 等企业产品。",
+  title: "YZCloud - 数据治理与 AI 智能体平台",
+  description: "DTS 数据治理平台、AI 智能体平台与 FDE 全栈数字化咨询，服务能源、科研院所与制造业等垂直行业。",
 };
 
 export default async function RootLayout({
@@ -18,8 +18,8 @@ export default async function RootLayout({
   const locale = await getLocale();
 
   return (
-    <html lang={locale}>
-      <body className={`${inter.className} bg-background text-foreground antialiased`}>
+    <html lang={locale} className={inter.variable}>
+      <body className="font-sans bg-background text-foreground antialiased">
         {children}
       </body>
     </html>
