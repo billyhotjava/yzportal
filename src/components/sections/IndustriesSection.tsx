@@ -46,7 +46,7 @@ export default function IndustriesSection() {
                 ))}
               </ul>
               <Link
-                href={`/${locale}/industries`}
+                href={`/${locale}/industries/${industry.key}`}
                 className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-hover"
               >
                 {t("learnMore")}

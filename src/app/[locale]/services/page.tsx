@@ -1,10 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import IconBadge from "@/components/ui/IconBadge";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ContactSection from "@/components/sections/ContactSection";
+import SectionNavigation from "@/components/ui/SectionNavigation";
 
 const secondary = [
   { key: "delivery", icon: "layers", color: "bg-accent-cyan" },
@@ -13,10 +14,12 @@ const secondary = [
 
 export default function ServicesPage() {
   const t = useTranslations("services");
+  const locale = useLocale();
 
   return (
-    <div className="pt-32">
+    <div className="pt-28">
       <div className="max-w-7xl mx-auto px-6">
+        <SectionNavigation locale={locale} section="services" current="/services" />
         <SectionHeader as="h1" eyebrow={t("sectionTitle")} title={t("headline")} />
 
         {/* FDE flagship */}

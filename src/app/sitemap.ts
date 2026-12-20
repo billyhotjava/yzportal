@@ -4,12 +4,11 @@ import { sitePaths } from "@/content/navigation";
 
 const BASE_URL = "https://www.yuzhicloud.com";
 
-const paths = [...sitePaths, "/cases"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of routing.locales) {
-    for (const path of paths) {
+    for (const path of sitePaths) {
       entries.push({
         url: `${BASE_URL}/${locale}${path}`,
         lastModified: new Date(),

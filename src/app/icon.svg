@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">煜知智能 · 预见之窗</title>
-  <desc id="desc">开放的几何视窗与向右上延伸的数据轨迹，暖金色光点象征前方的洞察。</desc>
-  <defs><mask id="foresight-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="white"/><path d="M23 39L33 27L40 33L53 17" fill="none" stroke="black" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/><rect x="53" width="11" height="32" fill="black"/></mask></defs>
-  <g mask="url(#foresight-cut)"><path d="M5 31L24 5H44L59 22H50L41 12H27L13 31L27 50H41L52 36H61L44 57H24L5 31Z" fill="#146FBC"/>
-  <path d="M27 50H41L52 36H61L44 57H24L27 50Z" fill="#08759C"/></g>
-  <path d="M23 39L33 27L40 33L53 17" fill="none" stroke="#146FBC" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M53 11L59 17L53 23L47 17Z" fill="#D5A14B"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="煜知智能"><title>煜知智能</title><rect width="64" height="64" rx="15" fill="#0B4EA2" transform="scale(1)"/><g transform="scale(1)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M14.5 13.5L32 31V50.5" stroke="#FFFFFF"/><path d="M49.5 13.5L42 21" stroke="#5FD3EE"/></g></g></svg>

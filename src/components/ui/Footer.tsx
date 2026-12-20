@@ -2,8 +2,9 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import ColorBar from "./ColorBar";
-import { navItems } from "./nav";
+import { getNavigation } from "@/content/navigation";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -17,21 +18,19 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <div>
-            <div className="text-lg font-bold text-white mb-2">YZCloud</div>
+            <BrandLogo locale={locale} white className="h-10 w-auto mb-3 -ml-1" />
             <p className="text-sm mb-4">{t("tagline")}</p>
             <ColorBar />
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            {navItems.slice(1).map((item) => (
-              <Link
-                key={item.key}
-                href={`/${locale}${item.path}`}
-                className="hover:text-white transition-colors"
-              >
-                {tNav(item.key)}
-              </Link>
-            ))}
-            <Link href={`/${locale}#contact`} className="hover:text-white transition-colors">
+            {getNavigation(locale)
+              .filter((group) => group.path !== "")
+              .map((group) => (
+                <Link key={group.id} href={`/${locale}${group.path}`} className="hover:text-white transition-colors">
+                  {group.title}
+                </Link>
+              ))}
+            <Link href={`/${locale}/contact`} className="hover:text-white transition-colors">
               {tNav("contactUs")}
             </Link>
           </nav>

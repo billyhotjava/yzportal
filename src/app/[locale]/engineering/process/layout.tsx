@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = getEngineeringContent(locale);
   const title = locale === "en" ? "Development Process" : "研发流程";
   return {
-    title: { absolute: `${title} | yuzhicloud` },
+    title,
     description: c.processPageDescription,
     openGraph: { title: c.processPageTitle, description: c.processPageDescription },
   };

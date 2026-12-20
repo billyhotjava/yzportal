@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
+import { brandName } from "@/content/brand";
 
 export async function generateMetadata({
   params,
@@ -13,14 +14,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "hero" });
+  const brand = brandName(locale);
   return {
     title: {
-      default: locale === "en" ? "AI-native Software Engineering | yuzhicloud" : "煜知智能 · AI 原生研发，工程化交付",
-      template: `%s | yuzhicloud`,
+      default: `${brand} · ${t("title")}`,
+      template: `%s | ${brand}`,
     },
     description: t("subtitle"),
     openGraph: {
-      siteName: "yuzhicloud",
+      siteName: brand,
       type: "website",
     },
   };

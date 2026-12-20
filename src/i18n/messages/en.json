@@ -254,26 +254,8 @@
     },
     "sectionTitle": "Products",
     "headline": "From data foundation to intelligent apps",
-    "sectionSubtitle": "DTS data governance platform, AI agent platform and data intelligence analytics across the full digital journey.",
-    "viewAll": "View all products",
-    "dts": {
-      "title": "DTS Data Governance Platform",
-      "tagline": "Make data a trusted asset",
-      "description": "Unified ingestion, governance and control for a trusted, compliant data foundation.",
-      "features": ["Multi-source ingestion", "Metadata & asset catalog", "End-to-end lineage", "Data quality control", "Security classification", "Metrics & visualization"]
-    },
-    "agent": {
-      "title": "AI Agent Platform",
-      "tagline": "Put AI to work in real business",
-      "description": "Multi-agent collaboration with enterprise knowledge and automated workflows.",
-      "features": ["Multi-agent orchestration", "RAG knowledge base", "Multi-model routing", "Visual workflows", "Tool & system integration", "Sandboxed execution"]
-    },
-    "analytics": {
-      "title": "Data Intelligence Analytics",
-      "tagline": "Let data drive decisions",
-      "description": "Unified metrics, self-service BI and natural language query.",
-      "features": ["Unified metrics", "Self-service BI", "Natural language query", "Real-time alerts", "Access control & audit", "Reports & export"]
-    }
+    "sectionSubtitle": "DTS Stack data platform, DTS Studio AI analysis, DTS Analytics metrics & BI, and DTS Wiki knowledge workspace.",
+    "viewAll": "View all products"
   },
   "services": {
     "sectionTitle": "Services",
@@ -307,24 +289,21 @@
     "energy": {
       "title": "Energy",
       "tagline": "Safer, more efficient energy with data",
-      "description": "For power generation, grid and integrated energy enterprises.",
       "scenarios": ["Unified device data governance", "Predictive maintenance", "Energy analysis & optimization"]
     },
     "research": {
       "title": "Research Institutes",
       "tagline": "Turn research data into productivity",
-      "description": "For universities and research institutes.",
       "scenarios": ["Research data lifecycle management", "Literature search & knowledge graphs", "AI-assisted data analysis"]
     },
     "manufacturing": {
       "title": "Manufacturing",
       "tagline": "Bring data and AI to the production line",
-      "description": "For discrete and process manufacturers.",
       "scenarios": ["Production data governance", "AI visual inspection", "Process parameter optimization"]
     }
   },
   "cases": {
-    "sectionTitle": "Cases",
+    "sectionTitle": "Implementation Cases",
     "headline": "Real scenarios, proven value",
     "sectionSubtitle": "Data governance and AI adoption in equipment manufacturing, integrated energy and research.",
     "all": "All",
@@ -372,7 +351,7 @@
   },
   "footer": {
     "tagline": "Data Governance & AI Agent Platform",
-    "copyright": "© 2026 YZCloud. All rights reserved.",
+    "copyright": "© 2026 Yuzhi. All rights reserved.",
     "icp": ""
   }
 }

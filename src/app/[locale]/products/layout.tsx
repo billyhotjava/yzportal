@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionTitle } from "@/content/brand";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({
@@ -8,7 +9,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "products" });
-  return { title: t("sectionTitle"), description: t("sectionSubtitle") };
+  return { title: sectionTitle(locale, t("sectionTitle")), description: t("sectionSubtitle") };
 }
 
 export default function ProductsLayout({ children }: { children: React.ReactNode }) {

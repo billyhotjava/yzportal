@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<IndustryPar
   if (!isIndustrySector(sector)) notFound();
   const plan = getIndustryPlan(locale, sector);
   return {
-    title: { absolute: `${plan.title} | yuzhicloud` },
+    title: plan.title,
     description: plan.description,
     openGraph: { title: plan.title, description: plan.description },
   };

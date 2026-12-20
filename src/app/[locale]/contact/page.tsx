@@ -43,7 +43,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <div className="px-6 pb-20 pt-28">
       <div className="mx-auto max-w-7xl">
         <SectionNavigation locale={locale} section="services" current="/contact" />
-        <header className="mb-12 max-w-4xl"><p className="mb-4 text-sm font-semibold tracking-widest text-accent-blue">CONTACT YZCLOUD</p><h1 className="mb-6 text-4xl font-bold leading-tight md:text-5xl">{c.title}</h1><p className="text-lg leading-9 text-muted">{c.intro}</p></header>
+        <header className="mb-12 max-w-4xl"><p className="mb-4 text-sm font-semibold tracking-widest text-accent-blue">{locale === "en" ? "CONTACT YUZHI" : "联系煜知智能"}</p><h1 className="mb-6 text-4xl font-bold leading-tight md:text-5xl">{c.title}</h1><p className="text-lg leading-9 text-muted">{c.intro}</p></header>
 
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <section className="self-start rounded-3xl border border-accent-blue/15 bg-white p-7 shadow-[0_12px_40px_rgba(20,111,188,0.05)] md:p-10">
