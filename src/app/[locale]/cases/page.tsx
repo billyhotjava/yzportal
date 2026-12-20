@@ -4,116 +4,75 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import Icon from "@/components/ui/Icon";
+import IconBadge from "@/components/ui/IconBadge";
+import SectionHeader from "@/components/ui/SectionHeader";
 import ContactSection from "@/components/sections/ContactSection";
 
-const industries = ["all", "manufacturing", "energy", "research"] as const;
+const filters = ["all", "manufacturing", "energy", "research"] as const;
 
 const caseStudies = [
-  {
-    key: "manufacturing",
-    industry: "manufacturing",
-    icon: "factory",
-    gradient: "from-accent-purple to-accent-violet",
-  },
-  {
-    key: "energy",
-    industry: "energy",
-    icon: "zap",
-    gradient: "from-accent-cyan to-accent-green",
-  },
-  {
-    key: "research",
-    industry: "research",
-    icon: "flask",
-    gradient: "from-accent-blue to-accent-purple",
-  },
-];
+  { key: "manufacturing", icon: "factory", color: "bg-primary" },
+  { key: "energy", icon: "zap", color: "bg-accent-orange" },
+  { key: "research", icon: "flask", color: "bg-accent-purple" },
+] as const;
 
 export default function CasesPage() {
   const t = useTranslations("cases");
-  const [filter, setFilter] = useState<string>("all");
+  const tIndustry = useTranslations("industries");
+  const [filter, setFilter] = useState<(typeof filters)[number]>("all");
 
   const filtered =
-    filter === "all"
-      ? caseStudies
-      : caseStudies.filter((c) => c.industry === filter);
+    filter === "all" ? caseStudies : caseStudies.filter((c) => c.key === filter);
 
   return (
-    <div className="pt-24 pb-32">
+    <div className="pt-32">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-6xl font-bold text-center mb-4 gradient-text"
-        >
-          {t("sectionTitle")}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-muted text-center text-lg mb-12"
-        >
-          {t("sectionSubtitle")}
-        </motion.p>
+        <SectionHeader as="h1" eyebrow={t("sectionTitle")} title={t("headline")} />
 
-        {/* Filter tabs */}
-        <div className="flex justify-center gap-3 mb-16 flex-wrap">
-          {industries.map((ind) => (
+        {/* 按行业筛选 */}
+        <div className="flex gap-3 mb-10 flex-wrap">
+          {filters.map((f) => (
             <button
-              key={ind}
-              onClick={() => setFilter(ind)}
+              key={f}
+              onClick={() => setFilter(f)}
               className={`px-5 py-2 rounded-full text-sm transition-colors ${
-                filter === ind
-                  ? "bg-accent-blue text-white"
-                  : "bg-white/5 text-muted hover:text-foreground"
+                filter === f
+                  ? "bg-primary text-white"
+                  : "bg-surface text-muted hover:text-primary"
               }`}
             >
-              {ind === "all" ? t("all") : t(`${ind}.title`)}
+              {f === "all" ? t("all") : tIndustry(`${f}.title`)}
             </button>
           ))}
         </div>
 
-        {/* Case cards */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {filtered.map((c) => (
-              <motion.div
-                key={c.key}
-                layout
-                className="p-8 rounded-2xl bg-card glow-border flex flex-col"
-              >
-                <div
-                  className={`w-12 h-12 mb-5 rounded-xl bg-gradient-to-br ${c.gradient} flex items-center justify-center`}
-                >
-                  <Icon name={c.icon} />
+              <div key={c.key} className="card p-8 flex flex-col">
+                <div className="flex items-center gap-4 mb-5">
+                  <IconBadge name={c.icon} color={c.color} />
+                  <div>
+                    <h2 className="font-bold">{t(`${c.key}.title`)}</h2>
+                    <p className="text-xs text-subtle">{t(`${c.key}.client`)}</p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-2">{t(`${c.key}.title`)}</h3>
-                <p className="text-sm text-muted mb-2">{t(`${c.key}.client`)}</p>
-                <p className="text-muted text-sm leading-relaxed mb-6">
-                  {t(`${c.key}.scenario`)}
-                </p>
-                <div className="space-y-2.5 border-t border-white/10 pt-4 mt-auto">
-                  {[0, 1, 2].map((j) => (
-                    <div
-                      key={j}
-                      className="flex items-start gap-2 text-sm text-muted"
-                    >
-                      <Icon
-                        name="check"
-                        className="w-4 h-4 mt-0.5 shrink-0 text-accent-green"
-                      />
-                      {t(`${c.key}.outcomes.${j}`)}
-                    </div>
+                <p className="text-sm text-muted mb-6">{t(`${c.key}.scenario`)}</p>
+                <ul className="space-y-2 border-t border-line pt-4 mt-auto">
+                  {(t.raw(`${c.key}.outcomes`) as string[]).map((o) => (
+                    <li key={o} className="flex items-start gap-2 text-sm font-medium">
+                      <Icon name="check" className="w-4 h-4 mt-0.5 shrink-0 text-accent-green" />
+                      {o}
+                    </li>
                   ))}
-                </div>
-              </motion.div>
+                </ul>
+              </div>
             ))}
           </motion.div>
         </AnimatePresence>

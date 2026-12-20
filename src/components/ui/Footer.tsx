@@ -2,46 +2,43 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
+import ColorBar from "./ColorBar";
+import { navItems } from "./nav";
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const tNav = useTranslations("nav");
   const locale = useLocale();
 
   const icp = t("icp");
 
   return (
-    <footer className="border-t border-white/5 bg-background">
+    <footer className="bg-navy text-white/70">
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div className="col-span-2 md:col-span-1">
-            <h3 className="text-lg font-bold gradient-text mb-4">YZCloud</h3>
-            <p className="text-sm text-muted">{t("tagline")}</p>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <div>
-            <h4 className="text-sm font-semibold mb-4">{t("products")}</h4>
-            <ul className="space-y-2 text-sm text-muted">
-              <li><Link href={`/${locale}/products`} className="hover:text-foreground transition-colors">{t("products")}</Link></li>
-              <li><Link href={`/${locale}/industries`} className="hover:text-foreground transition-colors">{t("industries")}</Link></li>
-            </ul>
+            <div className="text-lg font-bold text-white mb-2">YZCloud</div>
+            <p className="text-sm mb-4">{t("tagline")}</p>
+            <ColorBar />
           </div>
-          <div>
-            <h4 className="text-sm font-semibold mb-4">{t("services")}</h4>
-            <ul className="space-y-2 text-sm text-muted">
-              <li><Link href={`/${locale}/services`} className="hover:text-foreground transition-colors">{t("services")}</Link></li>
-              <li><Link href={`/${locale}/cases`} className="hover:text-foreground transition-colors">{t("cases")}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-sm font-semibold mb-4">{t("company")}</h4>
-            <ul className="space-y-2 text-sm text-muted">
-              <li><Link href={`/${locale}/about`} className="hover:text-foreground transition-colors">{t("about")}</Link></li>
-              <li><Link href={`/${locale}#contact`} className="hover:text-foreground transition-colors">{t("contact")}</Link></li>
-            </ul>
-          </div>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {navItems.slice(1).map((item) => (
+              <Link
+                key={item.key}
+                href={`/${locale}${item.path}`}
+                className="hover:text-white transition-colors"
+              >
+                {tNav(item.key)}
+              </Link>
+            ))}
+            <Link href={`/${locale}#contact`} className="hover:text-white transition-colors">
+              {tNav("contactUs")}
+            </Link>
+          </nav>
         </div>
-        <div className="mt-12 pt-8 border-t border-white/5 text-center text-sm text-muted">
+        <div className="mt-10 pt-6 border-t border-white/10 text-xs text-white/50 flex flex-col sm:flex-row gap-2 sm:justify-between">
           <p>{t("copyright")}</p>
-          {icp && <p className="mt-2">{icp}</p>}
+          {icp && <p>{icp}</p>}
         </div>
       </div>
     </footer>

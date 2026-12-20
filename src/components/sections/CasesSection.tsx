@@ -4,11 +4,13 @@ import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Icon from "@/components/ui/Icon";
+import IconBadge from "@/components/ui/IconBadge";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 const cases = [
-  { key: "manufacturing", icon: "factory", outcome: "outcomes.0" },
-  { key: "energy", icon: "zap", outcome: "outcomes.0" },
-  { key: "research", icon: "flask", outcome: "outcomes.0" },
+  { key: "manufacturing", icon: "factory", color: "bg-primary" },
+  { key: "energy", icon: "zap", color: "bg-accent-orange" },
+  { key: "research", icon: "flask", color: "bg-accent-purple" },
 ] as const;
 
 export default function CasesSection() {
@@ -16,65 +18,40 @@ export default function CasesSection() {
   const locale = useLocale();
 
   return (
-    <section className="py-32 px-6 relative overflow-hidden">
-      <div className="absolute inset-0 bg-aurora opacity-50" />
-      <div className="max-w-7xl mx-auto relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-5xl font-bold text-center mb-4 gradient-text"
-        >
-          {t("sectionTitle")}
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-muted text-center mb-16 text-lg"
-        >
-          {t("sectionSubtitle")}
-        </motion.p>
+    <section className="py-24 px-6 bg-surface/50">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader index="04" eyebrow={t("sectionTitle")} title={t("headline")} />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cases.map((c, i) => (
             <motion.div
               key={c.key}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              whileHover={{ y: -8 }}
-              className="p-8 rounded-2xl bg-card glow-border backdrop-blur-sm flex flex-col"
+              transition={{ delay: i * 0.1 }}
+              className="p-8 rounded-2xl bg-white border border-line flex flex-col"
             >
-              <div className="w-12 h-12 mb-6 rounded-xl bg-accent-green/10 flex items-center justify-center text-accent-green">
-                <Icon name={c.icon} />
+              <div className="flex items-center gap-4 mb-5">
+                <IconBadge name={c.icon} color={c.color} />
+                <div>
+                  <h3 className="font-bold">{t(`${c.key}.title`)}</h3>
+                  <p className="text-xs text-subtle">{t(`${c.key}.client`)}</p>
+                </div>
               </div>
-              <h3 className="text-xl font-semibold mb-2">
-                {t(`${c.key}.title`)}
-              </h3>
-              <p className="text-sm text-muted mb-4">
-                {t(`${c.key}.client`)}
-              </p>
-              <p className="text-muted text-sm leading-relaxed mb-6">
-                {t(`${c.key}.scenario`)}
-              </p>
-              <div className="border-t border-white/10 pt-4 mt-auto">
-                <span className="text-sm font-bold gradient-text">
-                  {t(`${c.key}.${c.outcome}`)}
-                </span>
+              <div className="border-t border-line pt-4 mt-auto font-semibold text-primary">
+                {t(`${c.key}.outcomes.0`)}
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10">
           <Link
             href={`/${locale}/cases`}
-            className="inline-flex items-center gap-2 text-accent-cyan hover:text-foreground transition-colors font-medium"
+            className="inline-flex items-center gap-2 text-primary hover:text-primary-hover font-medium"
           >
-            {t("sectionTitle")}
+            {t("viewAll")}
             <Icon name="arrowRight" className="w-4 h-4" />
           </Link>
         </div>

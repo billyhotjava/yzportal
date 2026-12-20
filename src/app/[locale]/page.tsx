@@ -4,7 +4,6 @@ import ProductsSection from "@/components/sections/ProductsSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import IndustriesSection from "@/components/sections/IndustriesSection";
 import CasesSection from "@/components/sections/CasesSection";
-import CTASection from "@/components/sections/CTASection";
 import ContactSection from "@/components/sections/ContactSection";
 
 export function generateStaticParams() {
@@ -19,7 +18,6 @@ export default function HomePage() {
       <ServicesSection />
       <IndustriesSection />
       <CasesSection />
-      <CTASection />
       <ContactSection />
     </>
   );

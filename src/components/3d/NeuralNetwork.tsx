@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -41,9 +41,22 @@ function generateConnections(pos: Float32Array) {
 const nodePositions = generatePositions();
 const connectionPositions = generateConnections(nodePositions);
 
+// 圆形点贴图（默认 points 为方块，浅色背景上很明显）
+function createDotTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(32, 32, 30, 0, Math.PI * 2);
+  ctx.fill();
+  return new THREE.CanvasTexture(canvas);
+}
+
 function Nodes() {
   const ref = useRef<THREE.Points>(null);
   const geoRef = useRef<THREE.BufferGeometry>(null);
+  const dot = useMemo(() => createDotTexture(), []);
 
   useEffect(() => {
     if (geoRef.current) {
@@ -62,10 +75,12 @@ function Nodes() {
     <points ref={ref}>
       <bufferGeometry ref={geoRef} />
       <pointsMaterial
-        size={0.06}
-        color="#8B5CF6"
+        size={0.08}
+        map={dot}
+        alphaTest={0.1}
+        color="#0B4EA2"
         transparent
-        opacity={0.8}
+        opacity={0.55}
         sizeAttenuation
       />
     </points>
@@ -92,7 +107,7 @@ function Connections() {
   return (
     <lineSegments ref={ref}>
       <bufferGeometry ref={geoRef} />
-      <lineBasicMaterial color="#6366F1" transparent opacity={0.15} />
+      <lineBasicMaterial color="#00A6C8" transparent opacity={0.25} />
     </lineSegments>
   );
 }

@@ -1,53 +1,46 @@
 @import "tailwindcss";
 
+/* 配色取自《三一数字矿山合作方案》PPT：白底、浅蓝灰卡片、品牌蓝强调 */
 @theme inline {
-  --color-background: #0A0A0F;
-  --color-foreground: #F8FAFC;
-  --color-muted: #94A3B8;
-  --color-accent-blue: #6366F1;
-  --color-accent-purple: #8B5CF6;
-  --color-accent-violet: #A855F7;
-  --color-accent-cyan: #06B6D4;
-  --color-accent-green: #10B981;
-  --color-card: rgba(255, 255, 255, 0.05);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-background: #FFFFFF;
+  --color-foreground: #1B2430;
+  --color-muted: #4A5568;
+  --color-subtle: #65738A;
+  --color-primary: #0B4EA2;
+  --color-primary-hover: #083F85;
+  --color-navy: #0C1F41;
+  --color-surface: #EEF3FA;
+  --color-line: #D7E1EF;
+  --color-accent-cyan: #00A6C8;
+  --color-accent-indigo: #4258B8;
+  --color-accent-purple: #7455B8;
+  --color-accent-green: #1F9B78;
+  --color-accent-orange: #D58A25;
+  --color-accent-red: #B94A48;
+  --font-sans: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans);
 }
 
-/* Grid background pattern */
+/* 浅色网格底纹 */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(rgba(11, 78, 162, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 78, 162, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Aurora gradient */
-.bg-aurora {
-  background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-              radial-gradient(ellipse at 20% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+/* 卡片：浅蓝灰底，悬停加深边框 */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-/* Glow border for cards */
-.glow-border {
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.glow-border:hover {
-  border-color: rgba(99, 102, 241, 0.5);
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #6366F1, #8B5CF6, #A855F7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.card:hover {
+  border-color: var(--color-line);
+  box-shadow: 0 8px 24px rgba(12, 31, 65, 0.06);
 }

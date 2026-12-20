@@ -4,80 +4,54 @@ import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Icon from "@/components/ui/Icon";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function ServicesSection() {
   const t = useTranslations("services");
   const locale = useLocale();
 
   return (
-    <section className="py-32 px-6 relative overflow-hidden">
-      <div className="absolute inset-0 bg-aurora opacity-50" />
-      <div className="max-w-7xl mx-auto relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-5xl font-bold text-center mb-4 gradient-text"
-        >
-          {t("sectionTitle")}
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-muted text-center mb-16 text-lg"
-        >
-          {t("sectionSubtitle")}
-        </motion.p>
+    <section className="py-24 px-6 bg-surface/50">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader index="02" eyebrow={t("sectionTitle")} title={t("headline")} />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[0, 1, 2, 3].map((phase, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[0, 1, 2, 3].map((phase) => (
             <motion.div
               key={phase}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="p-8 rounded-2xl bg-card glow-border backdrop-blur-sm"
+              transition={{ delay: phase * 0.08 }}
+              className="p-6 rounded-2xl bg-white border border-line"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-sm font-bold text-accent-cyan">
-                  0{phase + 1}
-                </span>
-                <span className="w-8 h-px bg-white/10" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">
-                {t(`fde.phases.${phase}.title`)}
-              </h3>
-              <p className="text-muted text-sm leading-relaxed">
-                {t(`fde.phases.${phase}.description`)}
-              </p>
+              <span className="inline-flex w-8 h-8 mb-4 rounded-md bg-primary text-white text-sm font-bold items-center justify-center">
+                {phase + 1}
+              </span>
+              <h3 className="font-bold mb-2">{t(`fde.phases.${phase}.title`)}</h3>
+              <p className="text-sm text-subtle">{t(`fde.phases.${phase}.description`)}</p>
             </motion.div>
           ))}
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="md:col-span-3 flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-2xl bg-white/5 border border-white/10"
-          >
-            <div>
-              <h3 className="text-xl font-bold mb-2">{t("fde.title")}</h3>
-              <p className="text-muted text-sm max-w-2xl">
-                {t("fde.description")}
-              </p>
-            </div>
-            <Link
-              href={`/${locale}/services`}
-              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-accent-blue hover:bg-accent-purple rounded-full font-medium transition-colors"
-            >
-              {t("fde.tagline")}
-              <Icon name="arrowRight" className="w-4 h-4" />
-            </Link>
-          </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl bg-primary text-white"
+        >
+          <div>
+            <h3 className="text-xl font-bold mb-1">{t("fde.title")}</h3>
+            <p className="text-white/80 text-sm">{t("fde.description")}</p>
+          </div>
+          <Link
+            href={`/${locale}/services`}
+            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-white text-primary hover:bg-surface rounded-full font-medium transition-colors"
+          >
+            {t("cta")}
+            <Icon name="arrowRight" className="w-4 h-4" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

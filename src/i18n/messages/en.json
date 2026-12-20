@@ -9,168 +9,112 @@
     "contactUs": "Contact Us"
   },
   "hero": {
-    "title": "Turn Data into Assets, Intelligence into Productivity",
-    "subtitle": "DTS data governance platform and AI agent platform, with end-to-end digital consulting for energy, research institutes, and manufacturing.",
+    "eyebrow": "DTS / AI AGENT / FDE",
+    "title": "Data as Assets, Business with Intelligence",
+    "subtitle": "Data Governance · AI Agents · Full-Stack Consulting",
     "cta1": "Request a Demo",
     "cta2": "View Products"
   },
   "products": {
-    "sectionTitle": "Products & Services",
-    "sectionSubtitle": "From data governance to intelligent applications across the full digital journey",
+    "sectionTitle": "Products",
+    "headline": "From data foundation to intelligent apps",
+    "sectionSubtitle": "DTS data governance platform, AI agent platform and data intelligence analytics across the full digital journey.",
     "viewAll": "View all products",
     "dts": {
       "title": "DTS Data Governance Platform",
       "tagline": "Make data a trusted asset",
-      "description": "An all-in-one data governance platform covering data ingestion, metadata management, data lineage, quality and security classification, building a unified and compliant data foundation.",
-      "features": [
-        "Multi-source ingestion, batch & streaming unified",
-        "Metadata management & asset catalog",
-        "End-to-end data lineage tracking",
-        "Data quality rules & controls",
-        "Data classification & security tiers",
-        "Metrics framework & visualized analytics"
-      ]
+      "description": "Unified ingestion, governance and control for a trusted, compliant data foundation.",
+      "features": ["Multi-source ingestion", "Metadata & asset catalog", "End-to-end lineage", "Data quality control", "Security classification", "Metrics & visualization"]
     },
     "agent": {
       "title": "AI Agent Platform",
       "tagline": "Put AI to work in real business",
-      "description": "A multi-agent collaboration platform built on LLMs, combining RAG enterprise knowledge bases with automated workflows to handle business tasks end-to-end.",
-      "features": [
-        "Multi-agent orchestration",
-        "RAG enterprise knowledge base",
-        "Multi-model routing & cost optimization",
-        "Visual workflow orchestration",
-        "Tool calling & system integration",
-        "Sandboxed secure execution"
-      ]
+      "description": "Multi-agent collaboration with enterprise knowledge and automated workflows.",
+      "features": ["Multi-agent orchestration", "RAG knowledge base", "Multi-model routing", "Visual workflows", "Tool & system integration", "Sandboxed execution"]
     },
     "analytics": {
       "title": "Data Intelligence Analytics",
-      "tagline": "Let data drive decisions directly",
-      "description": "A business-facing analytics platform with unified metrics, self-service BI and natural language query, bringing insights straight to decision makers.",
-      "features": [
-        "Unified metrics management",
-        "Self-service BI analytics",
-        "Natural language query",
-        "Real-time monitoring dashboards",
-        "Fine-grained access control & audit",
-        "Flexible reports & export"
-      ]
+      "tagline": "Let data drive decisions",
+      "description": "Unified metrics, self-service BI and natural language query.",
+      "features": ["Unified metrics", "Self-service BI", "Natural language query", "Real-time alerts", "Access control & audit", "Reports & export"]
     }
   },
   "services": {
-    "sectionTitle": "Consulting Services",
-    "sectionSubtitle": "FDE full-stack digital consulting: from strategy blueprint to on-the-ground delivery",
+    "sectionTitle": "Services",
+    "headline": "From blueprint to delivery, side by side",
+    "sectionSubtitle": "FDE full-stack digital consulting, platform implementation and training, from strategy blueprint to delivery.",
+    "cta": "Explore consulting",
     "fde": {
       "title": "FDE Full-Stack Digital Consulting",
-      "tagline": "End-to-end consulting and delivery partnership for AI adoption",
-      "description": "We help enterprises identify AI use cases, design their data foundation and technology roadmap, and accompany delivery end to end, ensuring every investment converts into measurable business value.",
+      "description": "Find use cases, design the foundation, deliver alongside you — with measurable value.",
       "phases": [
-        {
-          "title": "Strategy & Use Case Planning",
-          "description": "AI strategy blueprint, use case prioritization and ROI modeling to find the highest-value entry points."
-        },
-        {
-          "title": "Data & Architecture Design",
-          "description": "Data foundation planning, platform selection and technical architecture design with room for long-term evolution."
-        },
-        {
-          "title": "Implementation & Delivery",
-          "description": "Data governance rollout, agent development and business integration, delivered as projects with stage-by-stage acceptance."
-        },
-        {
-          "title": "Operations & Continuous Optimization",
-          "description": "Impact measurement, model iteration and operating mechanisms that compound value over time."
-        }
+        { "title": "Strategy & Use Cases", "description": "Use case assessment · ROI modeling" },
+        { "title": "Data & Architecture", "description": "Data foundation · Platform selection · Architecture" },
+        { "title": "Implementation", "description": "Data governance · Agent development · Integration" },
+        { "title": "Operations & Optimization", "description": "Impact measurement · Model iteration" }
       ]
     },
     "delivery": {
-      "title": "Platform Implementation & Integration",
-      "description": "Deployment and implementation of the DTS data governance platform and AI agent platform, integration with legacy systems, and customized development."
+      "title": "Implementation & Integration",
+      "description": "Deployment · System integration · Custom development"
     },
     "training": {
       "title": "Training & Enablement",
-      "description": "Hands-on training for business and technical teams on data governance, AI application development and prompt engineering."
+      "description": "Data governance · AI app development · Prompt engineering"
     }
   },
   "industries": {
-    "sectionTitle": "Industry Solutions",
-    "sectionSubtitle": "Deep vertical expertise solving real business problems",
+    "sectionTitle": "Industries",
+    "headline": "Deep in real industry scenarios",
+    "sectionSubtitle": "Data governance and AI solutions for energy, research institutes and manufacturing.",
     "learnMore": "Learn more",
     "energy": {
       "title": "Energy",
-      "tagline": "Let energy data drive safety and efficiency",
-      "description": "Unified device data governance, predictive maintenance and energy optimization for power generation, grid and integrated energy enterprises.",
-      "scenarios": [
-        "Unified ingestion and governance of device & sensor data",
-        "Equipment health profiles & predictive maintenance",
-        "Energy monitoring, analysis and optimization"
-      ]
+      "tagline": "Safer, more efficient energy with data",
+      "description": "For power generation, grid and integrated energy enterprises.",
+      "scenarios": ["Unified device data governance", "Predictive maintenance", "Energy analysis & optimization"]
     },
     "research": {
       "title": "Research Institutes",
-      "tagline": "Turn research data into research productivity",
-      "description": "Full-lifecycle research data management, knowledge graphs and AI-assisted research for universities and research institutes.",
-      "scenarios": [
-        "Full-lifecycle research data management",
-        "Intelligent literature search & knowledge graphs",
-        "AI-assisted data analysis & experiment records"
-      ]
+      "tagline": "Turn research data into productivity",
+      "description": "For universities and research institutes.",
+      "scenarios": ["Research data lifecycle management", "Literature search & knowledge graphs", "AI-assisted data analysis"]
     },
     "manufacturing": {
       "title": "Manufacturing",
       "tagline": "Bring data and AI to the production line",
-      "description": "Production data governance, AI visual quality inspection and process optimization for discrete and process manufacturing.",
-      "scenarios": [
-        "Production & equipment data ingestion and governance",
-        "AI visual quality inspection",
-        "Process parameter analysis & optimization"
-      ]
+      "description": "For discrete and process manufacturers.",
+      "scenarios": ["Production data governance", "AI visual inspection", "Process parameter optimization"]
     }
   },
   "cases": {
-    "sectionTitle": "Industry Practice",
-    "sectionSubtitle": "Proven value in real scenarios",
+    "sectionTitle": "Cases",
+    "headline": "Real scenarios, proven value",
+    "sectionSubtitle": "Data governance and AI adoption in equipment manufacturing, integrated energy and research.",
     "all": "All",
+    "viewAll": "View all cases",
     "manufacturing": {
-      "title": "Data Foundation for Equipment Manufacturing",
-      "client": "A leading equipment manufacturer",
-      "scenario": "Unified MES, PLC and QC data into a single data foundation, with a quality inspection agent deployed to assist line-side QC.",
-      "outcomes": [
-        "Unified data assets with consistent metrics",
-        "Significantly improved inspection efficiency",
-        "Dramatically faster defect localization"
-      ]
+      "title": "Manufacturing Data Foundation",
+      "client": "A large equipment manufacturer",
+      "scenario": "Connected MES, PLC and inspection data; deployed a quality inspection agent.",
+      "outcomes": ["Faster quality inspection", "Unified data assets", "Faster root-cause analysis"]
     },
     "energy": {
-      "title": "Predictive Maintenance for Integrated Energy",
+      "title": "Energy Predictive Maintenance",
       "client": "An integrated energy group",
-      "scenario": "Ingesting real-time wind farm and substation data to build equipment health profiles and predictive maintenance models.",
-      "outcomes": [
-        "Notably reduced unplanned downtime",
-        "Large savings in field inspection effort",
-        "Materially improved alert accuracy"
-      ]
+      "scenario": "Real-time wind farm and substation data; shifted to condition-based maintenance.",
+      "outcomes": ["Fewer unplanned outages", "Less on-site inspection labor", "More accurate alerts"]
     },
     "research": {
-      "title": "Research Data & Knowledge Management",
-      "client": "A national research institute",
-      "scenario": "Building a research data management system and literature knowledge graph to support team data sharing and knowledge retention.",
-      "outcomes": [
-        "Multi-fold faster literature retrieval",
-        "Standardized data sharing workflows",
-        "Continuous knowledge retention and reuse"
-      ]
+      "title": "Research Data & Knowledge",
+      "client": "A research institute",
+      "scenario": "Research data management system and literature knowledge graph.",
+      "outcomes": ["Much faster literature search", "Standardized data sharing", "Reusable research knowledge"]
     }
-  },
-  "cta": {
-    "title": "Ready to Let Data and AI Drive Your Business?",
-    "subtitle": "Talk to us about your scenarios and get a tailored solution proposal.",
-    "button": "Contact Us"
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "Send us a message or reach out directly — we respond within one business day.",
+    "subtitle": "Reply within 1 business day",
     "email": "Email",
     "emailValue": "contact@yuzhicloud.com",
     "phone": "Phone",
@@ -181,26 +125,17 @@
   },
   "about": {
     "title": "About Us",
-    "mission": "Our Mission",
-    "missionText": "With data governance and AI agent technology, we help customers in energy, research institutes and manufacturing build data assets and deploy intelligent applications, turning digital investments into measurable business value.",
+    "missionText": "Helping industry clients build data assets and put intelligent applications to work with data governance and AI agents.",
     "valuesTitle": "Our Values",
     "values": [
-      { "title": "Professional & Pragmatic", "description": "Deep industry focus; solutions validated in real scenarios, not buzzwords." },
-      { "title": "Customer Success", "description": "Deeply engaged in every rollout; measured by business outcomes, not deliverables." },
-      { "title": "Security & Compliance", "description": "Enterprise-grade security and data compliance in every product and service." },
-      { "title": "Long-Term Partnership", "description": "Growing with our customers and building sustainable digital capabilities." }
-    ],
-    "contact": "Contact Us"
+      { "title": "Pragmatic", "description": "Industry depth over hype" },
+      { "title": "Customer Success", "description": "Measured by client outcomes" },
+      { "title": "Secure & Compliant", "description": "Built into everything we do" },
+      { "title": "Long-Term", "description": "Growing with our clients" }
+    ]
   },
   "footer": {
     "tagline": "Data Governance & AI Agent Platform",
-    "products": "Products",
-    "services": "Services",
-    "industries": "Industries",
-    "cases": "Cases",
-    "company": "Company",
-    "about": "About",
-    "contact": "Contact",
     "copyright": "© 2026 YZCloud. All rights reserved.",
     "icp": ""
   }
