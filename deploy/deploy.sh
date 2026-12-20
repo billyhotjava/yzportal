@@ -102,6 +102,7 @@ check_pages() {
     /security/validation
     /services
     /services/delivery
+    /cases
     /contact
     /about
   )
