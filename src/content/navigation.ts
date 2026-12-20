@@ -17,6 +17,7 @@ export function getNavigation(locale: string): NavigationGroup[] {
       { title: en ? "Research Institutes" : "科研院所", path: "/industries/research", description: en ? "Project, funding and research knowledge" : "项目、经费与科研知识管理" },
       { title: en ? "Manufacturing" : "制造业", path: "/industries/manufacturing", description: en ? "Production, equipment and quality" : "生产、设备与质量数据管理" },
       { title: en ? "Energy" : "能源行业", path: "/industries/energy", description: en ? "Asset and operational analysis" : "设备资产与运营分析" },
+      { title: en ? "Implementation Cases" : "实施案例", path: "/cases", description: en ? "Delivered projects by industry" : "按行业查看落地项目" },
     ] },
     { id: "engineering", title: en ? "Engineering" : "研发体系", path: "/engineering", children: [
       { title: en ? "Engineering Approach" : "AI 研发方法", path: "/engineering", description: en ? "100% AI-written proprietary product code" : "100% AI 编写，成熟工程体系驱动" },
@@ -35,7 +36,6 @@ export function getNavigation(locale: string): NavigationGroup[] {
       { title: en ? "Delivery & Enablement" : "项目交付与能力移交", path: "/services/delivery", description: en ? "Phases, deliverables and acceptance" : "实施阶段、交付产物与验收协作" },
       { title: en ? "Contact & Demo" : "联系与预约演示", path: "/contact", description: en ? "Discuss your scope and deployment needs" : "沟通业务范围、数据条件与部署需求" },
     ] },
-    { id: "cases", title: en ? "Cases" : "实施案例", path: "/cases" },
     { id: "about", title: en ? "About" : "关于我们", path: "/about" },
   ];
 }

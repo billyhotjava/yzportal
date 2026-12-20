@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import Icon from "@/components/ui/Icon";
 import IconBadge from "@/components/ui/IconBadge";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ContactSection from "@/components/sections/ContactSection";
+import IndustrySectionNav from "@/components/industries/IndustrySectionNav";
 
 const filters = ["all", "manufacturing", "energy", "research"] as const;
 
@@ -19,6 +20,7 @@ const caseStudies = [
 export default function CasesPage() {
   const t = useTranslations("cases");
   const tIndustry = useTranslations("industries");
+  const locale = useLocale();
   const [filter, setFilter] = useState<(typeof filters)[number]>("all");
 
   const filtered =
@@ -27,6 +29,7 @@ export default function CasesPage() {
   return (
     <div className="pt-32">
       <div className="max-w-7xl mx-auto px-6">
+        <IndustrySectionNav locale={locale} current="cases" />
         <SectionHeader as="h1" eyebrow={t("sectionTitle")} title={t("headline")} />
 
         {/* 按行业筛选 */}
