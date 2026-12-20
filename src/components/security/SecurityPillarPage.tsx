@@ -17,7 +17,7 @@ export default function SecurityPillarPage({ locale, pillarId }: { locale: strin
         <SecuritySectionNav locale={locale} current={pillarPages[pillarId]} />
         <div className="grid items-center gap-9 lg:grid-cols-[0.85fr_1.15fr]">
           <div><p className="mb-4 text-sm font-semibold tracking-widest text-accent-blue">{c.eyebrow}</p><h1 className="mb-6 text-4xl font-bold leading-tight md:text-5xl">{pillar.title}</h1><p className="text-lg leading-9 text-muted">{pillar.summary}</p><SecurityReviewReference locale={locale} /></div>
-          <div>{pillarId === "controlled-execution" && <div className="mb-4"><SecurityStatusBadge status="verification">{locale === "en" ? "Call pattern · Validation pending" : "调用关系示意 · 待验证"}</SecurityStatusBadge></div>}<ExplainerVisual variant={pillarId === "controlled-execution" ? "agent" : "security"} locale={locale} compact /></div>
+          <div>{pillarId === "controlled-execution" && <div className="mb-4"><SecurityStatusBadge status="verification">{locale === "en" ? "Call pattern illustration" : "调用关系示意"}</SecurityStatusBadge></div>}<ExplainerVisual variant={pillarId === "controlled-execution" ? "agent" : "security"} locale={locale} compact /></div>
         </div>
       </header>
 

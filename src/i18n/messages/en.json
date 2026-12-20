@@ -201,7 +201,7 @@
         },
         {
           "title": "Warehouse Planning & Modeling",
-          "description": "Design facts, dimensions and fields around business topics, with standards linked to models.",
+          "description": "Design fact tables, dimensions and fields by business subject, referencing data standards in model development.",
           "features": [
             "Subject domain and business process planning",
             "Fact and dimension design",
@@ -221,7 +221,7 @@
         },
         {
           "title": "Metrics & BI Analysis",
-          "description": "Agree on metric definitions, then filter data and build cards and dashboards.",
+          "description": "Manage metric definitions and business rules; support self-service analysis, cards and dashboards.",
           "features": [
             "Metric definitions and business logic",
             "Self-service analysis and virtual datasets",
@@ -241,7 +241,7 @@
         },
         {
           "title": "Operations & Security",
-          "description": "Use job status, logs and alerts to investigate problems; manage retries within permissions.",
+          "description": "Manage job instances, logs and alerts; run retries and backfills within assigned permissions.",
           "features": [
             "Task instances and execution logs",
             "Operational alerts and backfill management",
@@ -250,24 +250,24 @@
           ]
         }
       ],
-      "stackNote": "Combine capabilities to suit your data environment and business needs. Request a demo to discuss the right deployment approach."
+      "stackNote": "Capabilities can be deployed in combinations that fit the data environment and business requirements. Deployment options can be reviewed during a product demonstration."
     },
     "sectionTitle": "Products",
-    "headline": "From data foundation to intelligent apps",
+    "headline": "Data Platform and Intelligent Application Products",
     "sectionSubtitle": "DTS Stack data platform, DTS Studio AI analysis, DTS Analytics metrics & BI, and DTS Wiki knowledge workspace.",
     "viewAll": "View all products"
   },
   "services": {
     "sectionTitle": "Services",
-    "headline": "From blueprint to delivery, side by side",
-    "sectionSubtitle": "FDE full-stack digital consulting, platform implementation and training, from strategy blueprint to delivery.",
+    "headline": "Consulting, Implementation and Training",
+    "sectionSubtitle": "FDE full-stack digital consulting, platform implementation and training services covering planning, delivery and operations.",
     "cta": "Explore consulting",
     "fde": {
       "title": "FDE Full-Stack Digital Consulting",
-      "description": "Find use cases, design the foundation, deliver alongside you — with measurable value.",
+      "description": "Use case assessment, data and architecture design, implementation and ongoing optimization, with defined investment and expected outcomes.",
       "phases": [
         { "title": "Strategy & Use Cases", "description": "Use case assessment · ROI modeling" },
-        { "title": "Data & Architecture", "description": "Data foundation · Platform selection · Architecture" },
+        { "title": "Data & Architecture", "description": "Data platform · Platform selection · Architecture" },
         { "title": "Implementation", "description": "Data governance · Agent development · Integration" },
         { "title": "Operations & Optimization", "description": "Impact measurement · Model iteration" }
       ]
@@ -277,54 +277,54 @@
       "description": "Deployment · System integration · Custom development"
     },
     "training": {
-      "title": "Training & Enablement",
+      "title": "Training & Capability Building",
       "description": "Data governance · AI app development · Prompt engineering"
     }
   },
   "industries": {
     "sectionTitle": "Industries",
-    "headline": "Deep in real industry scenarios",
+    "headline": "Data and AI Solutions for Key Industries",
     "sectionSubtitle": "Data governance and AI solutions for energy, research institutes and manufacturing.",
     "learnMore": "Learn more",
     "energy": {
       "title": "Energy",
-      "tagline": "Safer, more efficient energy with data",
+      "tagline": "Equipment data governance and operations analysis",
       "scenarios": ["Unified device data governance", "Predictive maintenance", "Energy analysis & optimization"]
     },
     "research": {
       "title": "Research Institutes",
-      "tagline": "Turn research data into productivity",
+      "tagline": "Research data management and knowledge services",
       "scenarios": ["Research data lifecycle management", "Literature search & knowledge graphs", "AI-assisted data analysis"]
     },
     "manufacturing": {
       "title": "Manufacturing",
-      "tagline": "Bring data and AI to the production line",
+      "tagline": "Production and quality data management",
       "scenarios": ["Production data governance", "AI visual inspection", "Process parameter optimization"]
     }
   },
   "cases": {
     "sectionTitle": "Implementation Cases",
-    "headline": "Real scenarios, proven value",
-    "sectionSubtitle": "Data governance and AI adoption in equipment manufacturing, integrated energy and research.",
+    "headline": "Industry Project Experience",
+    "sectionSubtitle": "Data governance and AI application projects in equipment manufacturing, integrated energy and research institutes.",
     "all": "All",
     "viewAll": "View all cases",
     "manufacturing": {
       "title": "Manufacturing Data Foundation",
       "client": "A large equipment manufacturer",
-      "scenario": "Connected MES, PLC and inspection data; deployed a quality inspection agent.",
-      "outcomes": ["Faster quality inspection", "Unified data assets", "Faster root-cause analysis"]
+      "scenario": "Integrated MES, PLC and inspection data and deployed a quality inspection agent.",
+      "outcomes": ["Improved inspection efficiency", "Centralized data asset management", "Shorter root-cause analysis time"]
     },
     "energy": {
       "title": "Energy Predictive Maintenance",
       "client": "An integrated energy group",
       "scenario": "Real-time wind farm and substation data; shifted to condition-based maintenance.",
-      "outcomes": ["Fewer unplanned outages", "Less on-site inspection labor", "More accurate alerts"]
+      "outcomes": ["Reduced unplanned downtime", "Reduced on-site inspection workload", "Improved alert accuracy"]
     },
     "research": {
       "title": "Research Data & Knowledge",
       "client": "A research institute",
       "scenario": "Research data management system and literature knowledge graph.",
-      "outcomes": ["Much faster literature search", "Standardized data sharing", "Reusable research knowledge"]
+      "outcomes": ["Improved literature search efficiency", "Standardized data sharing process", "Reuse of research knowledge"]
     }
   },
   "contact": {
@@ -343,10 +343,10 @@
     "missionText": "Helping industry clients build data assets and put intelligent applications to work with data governance and AI agents.",
     "valuesTitle": "Our Values",
     "values": [
-      { "title": "Pragmatic", "description": "Industry depth over hype" },
-      { "title": "Customer Success", "description": "Measured by client outcomes" },
-      { "title": "Secure & Compliant", "description": "Built into everything we do" },
-      { "title": "Long-Term", "description": "Growing with our clients" }
+      { "title": "Pragmatic", "description": "Focused on industry needs and practical results" },
+      { "title": "Customer Success", "description": "Measured by client business outcomes" },
+      { "title": "Secure & Compliant", "description": "Applied throughout our products and services" },
+      { "title": "Long-Term Partnership", "description": "Stable, long-term client relationships" }
     ]
   },
   "footer": {

@@ -6,7 +6,7 @@ import Icon from "@/components/ui/Icon";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "en" ? "Contact & Product Demo" : "联系与预约演示", description: locale === "en" ? "Discuss a business question, explore DTS and plan a useful first scope." : "沟通业务问题，了解 DTS 产品，一起确定首期范围。" };
+  return { title: locale === "en" ? "Contact & Product Demo" : "联系与预约演示", description: locale === "en" ? "Product demonstrations and project consultation for DTS." : "DTS 产品演示与项目咨询。" };
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,25 +14,25 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const en = locale === "en";
   const t = await getTranslations({ locale, namespace: "contact" });
   const c = en ? {
-    title: "What would you like to solve?", intro: "Tell us about your goal, data and working environment. We can discuss a relevant product demo and a useful first scope.",
-    emailTitle: "Start with an email", emailText: "A short introduction is enough. The button opens a draft in your mail application.", action: "Write an enquiry", subject: "DTS product demo and project enquiry",
-    topicsTitle: "Three useful things to share", topics: [
-      { title: "The question", detail: "Who needs help, what do they do today, and what would a useful result look like?" },
-      { title: "The data and systems", detail: "Which sources, access limits, model hosting or deployment conditions matter?" },
-      { title: "The first conversation", detail: "Which product capabilities would you like to see, and what should we discuss first?" },
+    title: "Product Demonstration and Project Consultation", intro: "Please share your business goals, data scope and operating environment. We will arrange a relevant product demonstration and propose a first-phase scope.",
+    emailTitle: "Email Enquiry", emailText: "The button below opens an enquiry draft in your email application.", action: "Write an enquiry", subject: "DTS product demo and project enquiry",
+    topicsTitle: "Suggested Information", topics: [
+      { title: "Business requirements", detail: "Intended users, current process and expected outcomes." },
+      { title: "Data and systems", detail: "Data sources, access restrictions, model hosting and deployment conditions." },
+      { title: "Areas of interest", detail: "Product capabilities to be demonstrated and topics for discussion." },
     ],
-    afterTitle: "From an introduction to a first plan", after: ["Understand the question", "Choose a relevant demo", "Discuss a first scope"],
+    afterTitle: "Consultation Process", after: ["Requirements review", "Product demonstration", "First-phase scope proposal"],
     products: "Explore products", security: "Data & AI security", services: "Delivery services",
     body: ["Business question:", "", "Data and systems:", "", "Demo interests:", ""].join("\n"),
   } : {
-    title: "介绍一下，您想解决什么问题", intro: "从业务目标、数据范围和运行环境开始，一起确认合适的产品演示和首期工作。",
-    emailTitle: "发封邮件，聊聊需求", emailText: "简单介绍即可。下方按钮会在您的邮件客户端打开一份咨询草稿。", action: "撰写咨询邮件", subject: "DTS 产品演示与项目咨询",
-    topicsTitle: "可以先说这三件事", topics: [
-      { title: "业务问题", detail: "谁在使用，现在怎么做，希望看到什么结果？" },
-      { title: "数据与系统", detail: "有哪些数据来源、权限限制、模型部署和运行条件？" },
-      { title: "交流重点", detail: "想先看哪些产品能力，哪些事项需要一起讨论？" },
+    title: "产品演示与项目咨询", intro: "请告知业务目标、数据范围与运行环境，我们将据此安排相应的产品演示，并提出首期工作建议。",
+    emailTitle: "邮件咨询", emailText: "点击下方按钮，将在您的邮件客户端中生成咨询邮件草稿。", action: "撰写咨询邮件", subject: "DTS 产品演示与项目咨询",
+    topicsTitle: "建议提供的信息", topics: [
+      { title: "业务需求", detail: "使用对象、现有工作方式与预期成果。" },
+      { title: "数据与系统", detail: "数据来源、权限限制、模型部署与运行条件。" },
+      { title: "关注重点", detail: "希望了解的产品能力及需沟通的事项。" },
     ],
-    afterTitle: "从一次交流，到初步方向", after: ["了解业务问题", "选择演示重点", "讨论首期范围"],
+    afterTitle: "咨询流程", after: ["需求沟通", "产品演示", "首期范围建议"],
     products: "了解产品", security: "数据与 AI 安全", services: "交付服务",
     body: ["业务问题：", "", "数据与系统：", "", "希望演示的内容：", ""].join("\n"),
   };

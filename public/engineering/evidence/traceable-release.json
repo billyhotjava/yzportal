@@ -50,7 +50,7 @@
   "caseStudy": {
     "zh": {
       "category": "发布与追踪",
-      "title": "把一次修复追踪到运行版本与真实页面",
+      "title": "服务修复的发布追踪验证",
       "summary": "一次限定修复将源码提交、正式构建、镜像与归档校验、容器健康和真实浏览器检查串成同一交付记录，核对发布后的运行版本。",
       "scope": "2026-11-01 的两项服务修复发布，仅验证约定的构建、部署和四个真实页面场景。",
       "result": "记录显示 28 项正式构建预检通过、0 失败；两项服务完成更新，后端健康检查为 UP，四个真实浏览器场景通过。",
@@ -74,7 +74,7 @@
     },
     "en": {
       "category": "Release & Traceability",
-      "title": "Trace a Repair to Running Artifacts and Real Pages",
+      "title": "Release Traceability for a Service Fix",
       "summary": "A scoped repair linked its source revision, formal build, image and archive checks, container health and real-browser validation in one delivery record, checking the version actually running after release.",
       "scope": "A two-service repair release dated 2026-11-01, limited to the recorded build, deployment and four real-browser scenarios.",
       "result": "The record shows 28 passing build-preflight checks and no failures, two updated services, a backend health status of UP and four passing real-browser scenarios.",

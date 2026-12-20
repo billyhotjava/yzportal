@@ -72,15 +72,15 @@ const zh: ProductPagesContent = {
     "engineering": "了解研发与交付体系",
     "collaboration": "模块如何协作",
     "examples": "行业使用举例",
-    "examplesIntro": "以下为应用方向，非客户案例；需按数据条件、权限与集成范围实施。",
+    "examplesIntro": "以下为典型应用方向，具体实施按数据条件、权限与集成范围确定。",
     "task": "业务任务",
     "result": "预期产物"
   },
   "overview": {
     "modulesTitle": "四个产品入口",
-    "modulesDescription": "按团队任务选择产品，查看功能界面、模块协作与行业使用例子。",
+    "modulesDescription": "可按团队任务选择产品，了解功能界面、模块协作与行业应用。",
     "architectureTitle": "数据、AI 与应用的分工",
-    "architectureDescription": "图示为产品模块关系。实际部署按项目选择和集成。",
+    "architectureDescription": "图示为产品模块关系，实际部署模块根据项目需求选择与集成。",
     "layers": [
       {
         "title": "建设数据",
@@ -106,10 +106,10 @@ const zh: ProductPagesContent = {
       }
     ],
     "applicationsTitle": "从行业任务确定产品组合",
-    "applicationsDescription": "项目与经费、生产与质量、设备与运营：先明确业务任务，再确定数据、权限和实施范围。",
-    "contactTitle": "讨论您的业务任务",
-    "contactDescription": "确认数据来源、适用产品和演示范围。",
-    "description": "DTS 由数据平台、AI 分析、BI 和知识空间组成。帮助数据团队建设资产，帮助业务团队查找知识、分析指标和制作看板。"
+    "applicationsDescription": "覆盖项目与经费、生产与质量、设备与运营等场景，按业务任务确定数据、权限与实施范围。",
+    "contactTitle": "产品咨询",
+    "contactDescription": "我们将根据您的数据来源与业务需求，确定适用产品与演示范围。",
+    "description": "DTS 产品体系由数据平台、AI 分析、BI 与知识空间组成，支持数据团队开展数据资产建设，支持业务团队进行知识检索、指标分析与看板制作。"
   },
   "products": {
     "stack": {
@@ -141,7 +141,7 @@ const zh: ProductPagesContent = {
         "标准、质量规则与资产目录",
         "指标、分析数据集与服务配置"
       ],
-      "scope": "资产授权、密级检查、部门行过滤和数据 API 约束适用于相应受治理入口与已配置服务，并依赖安全字段和策略。自由 SQL、Agent 委托访问与跨模块授权须按实际集成范围核验。",
+      "scope": "资产授权、密级检查、部门级行过滤与数据 API 访问约束适用于受治理入口及已配置服务，需配合相应安全字段与策略使用。自由 SQL、Agent 委托访问及跨模块授权按项目集成范围另行确认。",
       "related": [
         "analytics",
         "studio",
@@ -173,7 +173,7 @@ const zh: ProductPagesContent = {
       "name": "DTS STUDIO",
       "title": "AI 分析与编排",
       "subtitle": "从业务问题形成分析思路与查询草稿",
-      "description": "模型结合业务定义、检索内容和已配置工具辅助分析。回答可关联实际使用的能力包版本，选定业务动作经过确认后创建草稿。",
+      "description": "基于业务定义、知识检索与已配置的分析工具，由大模型辅助完成分析。回答可关联所用能力包版本；已接入的业务动作经用户确认后生成草稿。",
       "audience": "业务分析人员、AI 应用团队与业务系统集成人员",
       "image": "ai-studio",
       "caption": "AI 对话分析、工具协同与来源关联示意",
@@ -198,7 +198,7 @@ const zh: ProductPagesContent = {
         "回答与能力包版本关联",
         "已接入业务动作的确认与草稿记录"
       ],
-      "scope": "现有动作约束和版本追踪覆盖已接入路径。可信身份、逐次取数与知识检索授权、模型外发和通用工具强审计仍需贯通与验证，不能将这些局部能力视为所有 Agent 的统一安全保证。",
+      "scope": "动作约束与版本追踪适用于已接入的调用路径。可信身份传递、逐次取数与知识检索授权、模型外发管控及通用工具审计目前处于集成与验证阶段，具体以项目验收结果为准。",
       "related": [
         "stack",
         "analytics",
@@ -255,7 +255,7 @@ const zh: ProductPagesContent = {
         "可视化看板与驾驶舱",
         "支持业务讨论的筛选和明细视图"
       ],
-      "scope": "分析可用范围取决于数据集、入口权限与共享配置。分析内容可见不自动赋予源数据访问权限，Agent 查询与细粒度授权仍须核对实际执行路径。",
+      "scope": "分析范围由数据集、入口权限与共享配置决定。查看分析内容不等同于获得源数据访问权限；Agent 查询与细粒度授权按实际执行路径确认。",
       "related": [
         "stack",
         "studio",
@@ -312,7 +312,7 @@ const zh: ProductPagesContent = {
         "可检索的业务与技术文档",
         "页面版本与资料维护记录"
       ],
-      "scope": "文档应用中的空间访问控制适用于对应文档入口。Agent 检索授权和模型可接收的文档范围需单独贯通与验证；Git 同步页面和原生页面按各自的维护方式管理。",
+      "scope": "空间访问控制适用于文档应用入口。Agent 检索授权及模型可使用的文档范围需单独集成与验证；Git 同步页面与原生页面分别按各自方式维护。",
       "related": [
         "studio",
         "stack",
@@ -360,15 +360,15 @@ const en: ProductPagesContent = {
     "engineering": "Explore engineering and delivery",
     "collaboration": "How the Modules Work Together",
     "examples": "Industry Use Examples",
-    "examplesIntro": "Application directions, not customer case studies. Implementation depends on data, permissions and integration scope.",
+    "examplesIntro": "Typical application directions. Implementation is defined by data conditions, permissions and integration scope.",
     "task": "Task",
     "result": "Expected Output"
   },
   "overview": {
     "modulesTitle": "Four Product Entry Points",
-    "modulesDescription": "Choose by team task. See functional illustrations, module relationships and industry use examples.",
+    "modulesDescription": "Select products by team task and review functional illustrations, module relationships and industry applications.",
     "architectureTitle": "Roles for Data, AI and Applications",
-    "architectureDescription": "This diagram shows product relationships. Each project defines its deployment and integration scope.",
+    "architectureDescription": "The diagram shows product module relationships. Deployed modules are selected and integrated according to project requirements.",
     "layers": [
       {
         "title": "Develop data",
@@ -394,10 +394,10 @@ const en: ProductPagesContent = {
       }
     ],
     "applicationsTitle": "Choose Products Around an Industry Task",
-    "applicationsDescription": "Projects and funding, production and quality, equipment and operations: define the task, then agree on data, permissions and implementation scope.",
-    "contactTitle": "Discuss Your Business Task",
-    "contactDescription": "Confirm data sources, suitable products and the demo scope.",
-    "description": "DTS combines a data platform, AI analysis, BI and a knowledge workspace. Data teams build assets; business teams find knowledge, explore metrics and create dashboards."
+    "applicationsDescription": "Covers projects and funding, production and quality, and equipment and operations. Data, permissions and implementation scope are defined by the business task.",
+    "contactTitle": "Product Consultation",
+    "contactDescription": "We will identify suitable products and a demonstration scope based on your data sources and business requirements.",
+    "description": "The DTS product suite comprises a data platform, AI analysis, BI and a knowledge workspace, supporting data teams in building data assets and business teams in knowledge retrieval, metric analysis and dashboard creation."
   },
   "products": {
     "stack": {
@@ -429,7 +429,7 @@ const en: ProductPagesContent = {
         "Standards, quality rules and asset catalogs",
         "Metrics, analytical datasets and service configuration"
       ],
-      "scope": "Asset authorization, classification checks, department row filters and API controls apply to the relevant governed entry points and configured services, relying on security fields and policies. Arbitrary SQL, agent delegation and cross-module authorization require verification of the actual integration.",
+      "scope": "Asset authorization, classification checks, department row filters and API controls apply to the relevant governed entry points and configured services, relying on security fields and policies. Arbitrary SQL, agent delegation and cross-module authorization are confirmed according to the project integration scope.",
       "related": [
         "analytics",
         "studio",
@@ -461,7 +461,7 @@ const en: ProductPagesContent = {
       "name": "DTS STUDIO",
       "title": "AI Analysis & Orchestration",
       "subtitle": "Turn business questions into analysis and query drafts",
-      "description": "Models use business definitions, retrieved content and configured tools to assist analysis. Answers can retain the pack versions consulted. Selected actions create drafts after confirmation.",
+      "description": "Large language models assist analysis using business definitions, knowledge retrieval and configured analytical tools. Answers can reference the capability pack versions used; integrated business actions create drafts after user confirmation.",
       "audience": "Business analysts, AI application teams and business system integrators",
       "image": "ai-studio",
       "caption": "An illustration of conversational analysis, tool collaboration and source association",
@@ -486,7 +486,7 @@ const en: ProductPagesContent = {
         "Answers associated with capability pack versions",
         "Confirmation and draft records for integrated actions"
       ],
-      "scope": "Action controls and version traceability cover integrated paths. Verified identity, per-call data and retrieval authorization, model-bound content and mandatory tool auditing still require integration and validation. Local controls are not a uniform security guarantee for every agent.",
+      "scope": "Action controls and version traceability apply to integrated call paths. Trusted identity propagation, per-call data and retrieval authorization, outbound model content controls and general tool auditing are in integration and validation; final scope is subject to project acceptance.",
       "related": [
         "stack",
         "analytics",
@@ -543,7 +543,7 @@ const en: ProductPagesContent = {
         "Dashboards and business cockpits",
         "Filters and detail views for business discussion"
       ],
-      "scope": "Available analysis depends on datasets, entry-point permissions and sharing configuration. Visibility of analytical content does not itself grant source-data access. Agent queries and granular authorization require verification of the actual execution path.",
+      "scope": "Available analysis depends on datasets, entry-point permissions and sharing configuration. Access to analytical content does not grant access to source data. Agent queries and granular authorization are confirmed according to the actual execution path.",
       "related": [
         "stack",
         "studio",
@@ -600,7 +600,7 @@ const en: ProductPagesContent = {
         "Searchable business and technical documentation",
         "Page versions and maintenance records"
       ],
-      "scope": "Knowledge application access controls apply to the relevant document entry points. Agent retrieval authorization and the content models may receive need separate integration and validation. Git-synchronized and native pages follow their respective maintenance workflows.",
+      "scope": "Knowledge application access controls apply to the relevant document entry points. Agent retrieval authorization and the document scope available to models require separate integration and validation. Git-synchronized and native pages are maintained through their respective workflows.",
       "related": [
         "studio",
         "stack",

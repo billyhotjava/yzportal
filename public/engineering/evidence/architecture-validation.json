@@ -40,7 +40,7 @@
   "caseStudy": {
     "zh": {
       "category": "架构与验证",
-      "title": "用可执行约束守住模块边界",
+      "title": "模块边界的可执行约束验证",
       "summary": "一次模块化重构将 AI、分析与共享协议的职责拆清，并结合独立构建、隔离数据库测试和架构边界检查核对变化。历史记录保留了通过项与未执行项。",
       "scope": "2026-10-02 的 Common、Studio、Stack 重构验证快照，覆盖当次模块源码、构建配置与活动数据库迁移。",
       "result": "当次报告记录 677 项自动化测试通过，并完成 784 个源/构建文件及 67 个活动迁移文件的边界检查。",
@@ -64,7 +64,7 @@
     },
     "en": {
       "category": "Architecture & Validation",
-      "title": "Make Module Boundaries Executable",
+      "title": "Executable Module Boundary Validation",
       "summary": "A modularity refactor separated AI, analytics and shared contracts, then checked the changes through independent builds, isolated database tests and architecture boundary rules. The historical record distinguishes completed checks from tests that were not run.",
       "scope": "A Common, Studio and Stack verification snapshot dated 2026-10-02, covering the source, build configuration and active database migrations reviewed at that time.",
       "result": "The report records 677 passing automated tests, plus boundary checks across 784 source/build files and 67 active migration files.",

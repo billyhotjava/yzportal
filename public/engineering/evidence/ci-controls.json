@@ -34,7 +34,7 @@
   "caseStudy": {
     "zh": {
       "category": "流水线定义",
-      "title": "把检查写入提交后的执行流程",
+      "title": "持续集成检查配置",
       "summary": "Infra 模块将生成文件一致性、静态检查、竞态测试、覆盖率统计与多架构构建写入 CI 配置，让工程要求对应具体执行步骤。",
       "scope": "2026-11-03 复核的 Infra 工作流与构建目标。这是配置快照，日期不表示一次成功的流水线运行。",
       "result": "检查配置中存在 5 项明确的验证或构建步骤，并声明 Linux amd64、arm64 两种构建目标。",
@@ -57,7 +57,7 @@
     },
     "en": {
       "category": "Pipeline Definition",
-      "title": "Turn Engineering Checks into Pipeline Steps",
+      "title": "Continuous Integration Check Configuration",
       "summary": "The Infra CI definition includes generated-file consistency, lint, race-detection tests, coverage reporting and cross-platform builds, connecting engineering requirements to explicit execution targets.",
       "scope": "The Infra workflow and build targets inspected on 2026-11-03. This is a configuration snapshot; the date does not identify a successful pipeline run.",
       "result": "The inspected configuration defines five verification or build steps and Linux amd64 and arm64 build targets.",

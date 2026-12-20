@@ -34,8 +34,8 @@ export function getSecurityPageMetadata(locale: string, page: SecurityPageKey) {
   if (page === "validation") return {
     title: locale === "en" ? "Security Controls & Acceptance" : "安全控制与验收目标",
     description: locale === "en"
-      ? "Review security controls in their stated scope and explore rejection scenarios as acceptance goals pending deployment validation."
-      : "按状态查看限定范围的安全控制项，核对部署前的拒绝验收目标，区分已有实现、尚待贯通和待验证场景。",
+      ? "Security controls by status, with deployment acceptance items for rejection scenarios."
+      : "按状态查看安全控制项及部署验收项，区分已提供、规划中与验收项。",
   };
   const pillar = c.pillars.find((item) => pillarPages[item.id] === page)!;
   return { title: pillar.title, description: pillar.summary };
@@ -48,7 +48,7 @@ export function getSecurityUI(locale: string) {
     explore: "Explore implementation and scope",
     validation: "Explore controls and acceptance",
     acceptance: "Explore acceptance targets",
-    implementation: "Implementation, scope and remaining work",
+    implementation: "Available capabilities, scope and planned work",
     related: "Related control items",
     relatedIntro: "Relevant controls, with their current status and scope.",
     flowGoal: "Target data flow",
@@ -57,10 +57,10 @@ export function getSecurityUI(locale: string) {
     visible: "controls in this view",
     noControls: "No controls in this status.",
     controlsTitle: "Security Controls & Acceptance",
-    controlsDescription: "Check what each control covers, then review the rejection scenarios for deployment acceptance.",
-    pillarsNote: "Explore what each pillar implements, where it applies and what still needs integration or validation.",
-    acceptanceSummary: "Control status and eight rejection scenarios, with each acceptance goal marked as unverified.",
-    contactEyebrow: "DISCUSS YOUR DATA BOUNDARIES",
+    controlsDescription: "Coverage of each control and the rejection scenarios used in deployment acceptance.",
+    pillarsNote: "Available capabilities, applicable scope and planned work for each module.",
+    acceptanceSummary: "Control status and eight rejection scenarios for deployment acceptance.",
+    contactEyebrow: "SECURITY CONSULTATION",
     scopeLink: "Scope and status",
   } : {
     sectionNav: "安全栏目导航",
@@ -68,7 +68,7 @@ export function getSecurityUI(locale: string) {
     explore: "查看实现与范围",
     validation: "查看控制项与验收",
     acceptance: "查看验收目标",
-    implementation: "已有实现、适用范围与待完善项",
+    implementation: "已提供能力、适用范围与后续规划",
     related: "相关控制项",
     relatedIntro: "查看相关控制项的当前状态与适用范围。",
     flowGoal: "目标数据流",
@@ -77,10 +77,10 @@ export function getSecurityUI(locale: string) {
     visible: "项控制点",
     noControls: "该状态下暂无控制点。",
     controlsTitle: "安全控制与验收目标",
-    controlsDescription: "核对控制项的覆盖范围，再检查目标部署应拒绝哪些请求。",
-    pillarsNote: "分别了解已有实现、适用范围，以及尚待贯通和验证的能力。",
-    acceptanceSummary: "集中查看控制状态与八项拒绝场景，每项验收目标均标明待验证。",
-    contactEyebrow: "从您的数据与业务边界开始",
+    controlsDescription: "查看各控制项的覆盖范围，以及部署验收中需拒绝的请求场景。",
+    pillarsNote: "分别说明已提供的能力、适用范围与后续规划。",
+    acceptanceSummary: "汇总控制项状态与八项拒绝场景验收项。",
+    contactEyebrow: "安全咨询",
     scopeLink: "实现状态与适用范围",
   };
 }
