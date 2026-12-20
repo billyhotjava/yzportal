@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "curated-evidence-summary",
+  "id": "ci-controls",
+  "date": "2026-11-03",
+  "dateMeaning": "Date the local CI configuration was inspected for this summary, not a pipeline execution date",
+  "independentAudit": false,
+  "disclaimer": {
+    "zh": "本文件是内部 CI 定义的精选脱敏摘要，证明相应检查已写入配置，不证明远端流水线已运行成功。它不是第三方审计，也不证明代码由 AI 编写的比例。",
+    "en": "This curated, redacted summary describes internal CI definitions. It establishes that checks are configured, not that a remote pipeline has completed successfully. It is not an independent audit and does not establish the proportion of code written by AI."
+  },
+  "sourceDescription": {
+    "zh": "2026-11-03 查阅的 DTS Infra GitHub Actions 工作流及对应 Makefile。",
+    "en": "The DTS Infra GitHub Actions workflow and corresponding Make targets inspected on 2026-11-03."
+  },
+  "recordedFacts": {
+    "evidenceLevel": "configuration-definition",
+    "triggers": ["Push to the main branch", "Pull request"],
+    "configuredSteps": [
+      { "target": "verify-generate", "purpose": "Fail when regenerated API or CRD output differs from version control" },
+      { "target": "lint", "purpose": "Run static lint checks" },
+      { "target": "test-race", "purpose": "Run tests with the Go race detector" },
+      { "target": "cover", "purpose": "Generate and report package coverage" },
+      { "target": "cross", "purpose": "Build the installer for Linux amd64 and arm64" }
+    ],
+    "targetArchitectures": ["linux/amd64", "linux/arm64"],
+    "coverageThreshold": {
+      "documentedTargetPercent": 80,
+      "failureThresholdEnforcedByInspectedTarget": false
+    },
+    "remoteRunVerifiedForThisSummary": false,
+    "successfulExecutionClaimed": false
+  },
+  "caseStudy": {
+    "zh": {
+      "category": "流水线定义",
+      "title": "把检查写入提交后的执行流程",
+      "summary": "Infra 模块将生成文件一致性、静态检查、竞态测试、覆盖率统计与多架构构建写入 CI 配置，让工程要求对应具体执行步骤。",
+      "scope": "2026-11-03 复核的 Infra 工作流与构建目标。这是配置快照，日期不表示一次成功的流水线运行。",
+      "result": "检查配置中存在 5 项明确的验证或构建步骤，并声明 Linux amd64、arm64 两种构建目标。",
+      "limits": "本案例展示配置定义，未核验远端 CI 成功记录。覆盖率步骤生成报告，但所查目标没有强制执行文档中 80% 的失败阈值；不能据此宣称覆盖率门禁或所有产品的流水线均已通过。",
+      "metrics": [
+        { "value": "5", "label": "已定义的检查与构建步骤" },
+        { "value": "2", "label": "已配置的目标架构" },
+        { "value": "配置", "label": "本案例的证据类型" }
+      ],
+      "steps": [
+        { "title": "提交触发", "detail": "工作流为主分支提交和拉取请求定义触发条件，执行标准化的构建与验证入口。" },
+        { "title": "检查生成结果与代码", "detail": "核对生成文件与版本库是否一致，再执行静态检查和启用竞态检测的测试。" },
+        { "title": "统计与多架构构建", "detail": "生成覆盖率报告，并为 Linux amd64、arm64 构建安装器产物。配置中的步骤不等于已取得通过结果。" }
+      ],
+      "artifacts": [
+        { "label": "CI 工作流定义", "detail": "将生成检查、lint、竞态测试、覆盖率统计与交叉编译列为明确步骤。" },
+        { "label": "构建目标定义", "detail": "通过固定入口承接验证与构建，并在产物构建参数中记录版本、提交和构建时间。" },
+        { "label": "尚需的运行证据", "detail": "确认流水线执行效果需另行提供运行编号、受测提交、各步骤日志及对应制品；本摘要未将这些结果标记为通过。" }
+      ]
+    },
+    "en": {
+      "category": "Pipeline Definition",
+      "title": "Turn Engineering Checks into Pipeline Steps",
+      "summary": "The Infra CI definition includes generated-file consistency, lint, race-detection tests, coverage reporting and cross-platform builds, connecting engineering requirements to explicit execution targets.",
+      "scope": "The Infra workflow and build targets inspected on 2026-11-03. This is a configuration snapshot; the date does not identify a successful pipeline run.",
+      "result": "The inspected configuration defines five verification or build steps and Linux amd64 and arm64 build targets.",
+      "limits": "This case shows configuration, not a verified successful remote CI run. Coverage is reported, but the inspected target does not enforce the documented 80% failure threshold. It does not establish a passing coverage gate or successful pipelines for every product.",
+      "metrics": [
+        { "value": "5", "label": "Defined verification and build steps" },
+        { "value": "2", "label": "Configured target architectures" },
+        { "value": "Definition", "label": "Evidence level for this case" }
+      ],
+      "steps": [
+        { "title": "Trigger on Changes", "detail": "The workflow defines main-branch push and pull-request triggers that invoke standard verification and build targets." },
+        { "title": "Check Generated Output and Code", "detail": "Compare generated output with version control, then run lint checks and tests with the race detector enabled." },
+        { "title": "Report and Cross-build", "detail": "Generate coverage results and build installer artifacts for Linux amd64 and arm64. Configured steps are distinct from recorded passing results." }
+      ],
+      "artifacts": [
+        { "label": "CI Workflow Definition", "detail": "Explicit steps cover generated output, lint, race testing, coverage reporting and cross-compilation." },
+        { "label": "Build Target Definitions", "detail": "Standard targets define checks and builds, with version, commit and build-time metadata supplied to the artifacts." },
+        { "label": "Execution Evidence Still Needed", "detail": "Run identifiers, tested commits, step logs and matching artifacts are needed to establish execution results. This summary does not label them as passed." }
+      ]
+    }
+  }
+}

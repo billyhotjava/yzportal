@@ -1,90 +1,43 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import ContactSection from "@/components/sections/ContactSection";
+import IndustrySectionNav from "@/components/industries/IndustrySectionNav";
+import { getIndustryLabels, getIndustryPlan, industrySectors } from "@/content/industry-plans";
 
-const industries = [
-  { key: "energy", icon: "zap", gradient: "from-accent-cyan to-accent-green" },
-  { key: "research", icon: "flask", gradient: "from-accent-blue to-accent-purple" },
-  { key: "manufacturing", icon: "factory", gradient: "from-accent-purple to-accent-violet" },
-] as const;
-
-export default function IndustriesPage() {
-  const t = useTranslations("industries");
+export default async function IndustriesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const c = getIndustryLabels(locale);
 
   return (
-    <div className="pt-24 pb-32">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-6xl font-bold text-center mb-4 gradient-text"
-        >
-          {t("sectionTitle")}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-muted text-center text-lg mb-20"
-        >
-          {t("sectionSubtitle")}
-        </motion.p>
+    <div className="pb-20 pt-32">
+      <header className="mx-auto max-w-7xl px-6">
+        <IndustrySectionNav locale={locale} />
+        <p className="mb-5 text-sm font-semibold tracking-widest text-accent-blue">{c.eyebrow}</p>
+        <h1 className="mb-6 max-w-4xl text-4xl font-bold leading-tight md:text-5xl">{c.title}</h1>
+        <p className="max-w-3xl text-lg leading-9 text-muted">{c.description}</p>
+      </header>
 
-        <div className="space-y-24">
-          {industries.map((industry, i) => (
-            <motion.section
-              key={industry.key}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-            >
-              <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                <div
-                  className={`w-14 h-14 mb-6 rounded-2xl bg-gradient-to-br ${industry.gradient} flex items-center justify-center`}
-                >
-                  <Icon name={industry.icon} />
-                </div>
-                <h2 className="text-3xl font-bold mb-1">
-                  {t(`${industry.key}.title`)}
-                </h2>
-                <p className="text-accent-cyan mb-4">
-                  {t(`${industry.key}.tagline`)}
-                </p>
-                <p className="text-muted text-lg leading-relaxed">
-                  {t(`${industry.key}.description`)}
-                </p>
-              </div>
-              <div className={i % 2 === 1 ? "md:order-1" : ""}>
-                <div className="space-y-4">
-                  {[0, 1, 2].map((j) => (
-                    <motion.div
-                      key={j}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: j * 0.08 }}
-                      className="p-5 rounded-xl bg-card glow-border flex items-start gap-3"
-                    >
-                      <Icon
-                        name="check"
-                        className="w-5 h-5 shrink-0 mt-0.5 text-accent-green"
-                      />
-                      <span className="text-muted">
-                        {t(`${industry.key}.scenarios.${j}`)}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.section>
-          ))}
+      <section className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {industrySectors.map((sector) => {
+            const plan = getIndustryPlan(locale, sector);
+            return (
+              <article key={sector} className="flex flex-col rounded-2xl border border-accent-blue/15 bg-white p-7 md:p-8">
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue"><Icon name={plan.icon} /></div>
+                <h2 className="mb-2 text-2xl font-semibold">{plan.industry}</h2>
+                <p className="mb-5 font-medium leading-7 text-accent-blue">{plan.focus}</p>
+                <p className="mb-6 text-sm leading-8 text-muted">{plan.description}</p>
+                <ul className="mb-7 space-y-3 border-t border-accent-blue/10 pt-5">{plan.outputs.map((output) => <li key={output} className="flex items-start gap-2 text-sm leading-7"><span aria-hidden="true" className="mt-3 h-1 w-1 shrink-0 rounded-full bg-accent-blue" />{output}</li>)}</ul>
+                <Link href={`/${locale}/industries/${sector}`} className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-accent-blue hover:text-accent-purple">{c.explore}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+              </article>
+            );
+          })}
         </div>
-      </div>
-      <ContactSection />
+        <p className="mt-7 max-w-4xl text-sm leading-8 text-muted">{c.note}</p>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col justify-between gap-7 rounded-2xl border border-accent-blue/15 bg-accent-blue/5 p-7 md:p-10 lg:flex-row lg:items-center"><div className="max-w-3xl"><h2 className="mb-4 text-2xl font-bold">{c.contactTitle}</h2><p className="leading-8 text-muted">{c.contactText}</p></div><Link href={`/${locale}/contact`} className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-accent-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-purple lg:self-center">{c.contact}<Icon name="arrowRight" className="h-4 w-4" /></Link></div>
+      </section>
     </div>
   );
 }

@@ -31,7 +31,7 @@ export default function ServicesSection() {
           {t("sectionSubtitle")}
         </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[0, 1, 2, 3].map((phase, i) => (
             <motion.div
               key={phase}
@@ -45,7 +45,7 @@ export default function ServicesSection() {
                 <span className="text-sm font-bold text-accent-cyan">
                   0{phase + 1}
                 </span>
-                <span className="w-8 h-px bg-white/10" />
+                <span className="w-8 h-px bg-accent-blue/15" />
               </div>
               <h3 className="text-lg font-semibold mb-2">
                 {t(`fde.phases.${phase}.title`)}
@@ -53,6 +53,7 @@ export default function ServicesSection() {
               <p className="text-muted text-sm leading-relaxed">
                 {t(`fde.phases.${phase}.description`)}
               </p>
+              <div className="mt-5 border-t border-accent-blue/10 pt-4"><p className="mb-2 text-xs font-semibold text-accent-blue">{t("deliverableLabel")}</p><p className="text-sm leading-7 text-muted">{t(`fde.phases.${phase}.deliverable`)}</p></div>
             </motion.div>
           ))}
 
@@ -61,7 +62,7 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
-            className="md:col-span-3 flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-2xl bg-white/5 border border-white/10"
+            className="md:col-span-2 lg:col-span-4 flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-2xl bg-white/90 border border-accent-blue/15"
           >
             <div>
               <h3 className="text-xl font-bold mb-2">{t("fde.title")}</h3>
@@ -71,7 +72,7 @@ export default function ServicesSection() {
             </div>
             <Link
               href={`/${locale}/services`}
-              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-accent-blue hover:bg-accent-purple rounded-full font-medium transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-accent-blue hover:bg-accent-purple text-white rounded-full font-medium transition-colors"
             >
               {t("fde.tagline")}
               <Icon name="arrowRight" className="w-4 h-4" />

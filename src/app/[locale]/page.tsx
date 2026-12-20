@@ -1,11 +1,10 @@
 import { routing } from "@/i18n/routing";
 import HeroSection from "@/components/sections/HeroSection";
 import ProductsSection from "@/components/sections/ProductsSection";
-import ServicesSection from "@/components/sections/ServicesSection";
 import IndustriesSection from "@/components/sections/IndustriesSection";
-import CasesSection from "@/components/sections/CasesSection";
-import CTASection from "@/components/sections/CTASection";
-import ContactSection from "@/components/sections/ContactSection";
+import HomeEngineeringSection from "@/components/sections/HomeEngineeringSection";
+import SecuritySection from "@/components/sections/SecuritySection";
+import HomeContactSection from "@/components/sections/HomeContactSection";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -16,11 +15,10 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ProductsSection />
-      <ServicesSection />
+      <HomeEngineeringSection />
+      <SecuritySection />
       <IndustriesSection />
-      <CasesSection />
-      <CTASection />
-      <ContactSection />
+      <HomeContactSection />
     </>
   );
 }

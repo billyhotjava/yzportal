@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "curated-evidence-summary",
+  "id": "architecture-validation",
+  "date": "2026-10-02",
+  "dateMeaning": "Date of the historical internal verification report",
+  "independentAudit": false,
+  "disclaimer": {
+    "zh": "本文件依据内部工程记录精选、改写并脱敏，不是原始报告、第三方审计或当前版本的重新验证结果。它不证明代码由 AI 编写的比例。",
+    "en": "This curated, redacted summary is based on internal engineering records. It is not the original report, an independent audit or a new verification of the current release. It does not establish the proportion of code written by AI."
+  },
+  "sourceDescription": {
+    "zh": "2026-10-02 的 DTS 模块化重构与验证记录，以及当时的架构边界检查脚本。",
+    "en": "The DTS modularity review and verification record dated 2026-10-02, together with the architecture boundary checker examined for that review."
+  },
+  "recordedFacts": {
+    "testResults": {
+      "common": { "tests": 13, "failures": 0, "errors": 0, "skipped": 0 },
+      "studio": { "tests": 518, "failures": 0, "errors": 0, "skipped": 0 },
+      "stack": { "tests": 146, "failures": 0, "errors": 0, "skipped": 0 },
+      "totalTests": 677
+    },
+    "boundaryCheck": {
+      "sourceAndBuildFilesChecked": 784,
+      "activeMigrationFilesChecked": 67
+    },
+    "verificationContext": {
+      "scope": "Common, Studio and Stack module verification in the historical review",
+      "databaseTests": "Disposable, loopback-only PostgreSQL test containers",
+      "postgresVersionUsed": "17.6",
+      "rerunForThisSummary": false,
+      "productionAcceptanceEstablished": false
+    },
+    "notIncluded": [
+      "The explicit full-runtime HTTP/SSE bootstrap smoke suites",
+      "A rerun of the full Wiki and Infra application suites",
+      "Production business acceptance or verification of every current product"
+    ]
+  },
+  "caseStudy": {
+    "zh": {
+      "category": "架构与验证",
+      "title": "用可执行约束守住模块边界",
+      "summary": "一次模块化重构将 AI、分析与共享协议的职责拆清，并结合独立构建、隔离数据库测试和架构边界检查核对变化。历史记录保留了通过项与未执行项。",
+      "scope": "2026-10-02 的 Common、Studio、Stack 重构验证快照，覆盖当次模块源码、构建配置与活动数据库迁移。",
+      "result": "当次报告记录 677 项自动化测试通过，并完成 784 个源/构建文件及 67 个活动迁移文件的边界检查。",
+      "limits": "内部历史记录的精选摘要，非第三方审计；本次未重跑。结果不包含独立 HTTP/SSE 全运行时烟测、Wiki/Infra 完整应用回归或生产业务验收，也不代表当前全部产品的质量结论。",
+      "metrics": [
+        { "value": "677", "label": "当次通过的自动化测试" },
+        { "value": "784", "label": "受检源文件与构建文件" },
+        { "value": "67", "label": "受检活动迁移文件" }
+      ],
+      "steps": [
+        { "title": "明确职责", "detail": "将 AI 运行、数据分析与共享协议分别归入拥有明确职责的模块，保留原有历史与兼容边界。" },
+        { "title": "执行边界检查", "detail": "检查跨服务实现依赖、跨数据库访问、共享模块依赖和外部源码引用，将部分架构规则转为可执行检查。" },
+        { "title": "独立构建与测试", "detail": "分别验证 Common、Studio 和 Stack；数据库回归使用隔离、可销毁的测试容器，不复用业务数据库。" },
+        { "title": "记录结论与缺口", "detail": "保留测试数量、迁移隔离与制品校验信息，并明确未执行的运行时测试和后续集成工作。" }
+      ],
+      "artifacts": [
+        { "label": "模块边界检查", "detail": "可执行脚本覆盖依赖、源码归属及活动迁移边界；不能替代完整的运行时安全验证。" },
+        { "label": "分模块测试记录", "detail": "Common 13 项、Studio 518 项、Stack 146 项，合计 677 项；当次记录均无失败、错误或跳过。" },
+        { "label": "迁移隔离记录", "detail": "Stack 在不包含 Studio 数据库 schema 的隔离测试库中完成初始化与重复迁移验证。" }
+      ]
+    },
+    "en": {
+      "category": "Architecture & Validation",
+      "title": "Make Module Boundaries Executable",
+      "summary": "A modularity refactor separated AI, analytics and shared contracts, then checked the changes through independent builds, isolated database tests and architecture boundary rules. The historical record distinguishes completed checks from tests that were not run.",
+      "scope": "A Common, Studio and Stack verification snapshot dated 2026-10-02, covering the source, build configuration and active database migrations reviewed at that time.",
+      "result": "The report records 677 passing automated tests, plus boundary checks across 784 source/build files and 67 active migration files.",
+      "limits": "A curated internal historical record, not an independent audit; no tests were rerun for this summary. The results exclude explicit full-runtime HTTP/SSE bootstrap smoke suites, full Wiki/Infra application regression and production business acceptance. They do not establish the quality of every current product.",
+      "metrics": [
+        { "value": "677", "label": "Automated tests passed in the review" },
+        { "value": "784", "label": "Source and build files checked" },
+        { "value": "67", "label": "Active migration files checked" }
+      ],
+      "steps": [
+        { "title": "Define Responsibilities", "detail": "Assign AI execution, analytics and shared contracts to modules with explicit ownership, retaining history and compatibility boundaries." },
+        { "title": "Check Boundaries", "detail": "Inspect cross-service implementation dependencies, database access, shared-module dependencies and external source references with executable rules." },
+        { "title": "Build and Test Independently", "detail": "Verify Common, Studio and Stack separately, using isolated, disposable containers for database regression instead of business databases." },
+        { "title": "Record Results and Gaps", "detail": "Retain test counts, migration isolation and artifact checks, with explicit exclusions for runtime tests and integrations not completed in the review." }
+      ],
+      "artifacts": [
+        { "label": "Boundary Checker", "detail": "An executable script checks dependencies, source ownership and active migrations. It does not replace complete runtime security validation." },
+        { "label": "Module Test Records", "detail": "13 Common, 518 Studio and 146 Stack tests total 677, with no recorded failures, errors or skips in that verification run." },
+        { "label": "Migration Isolation Record", "detail": "Stack initialized and replayed its active migrations in an isolated test database without the Studio database schema." }
+      ]
+    }
+  }
+}

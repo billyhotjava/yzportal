@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { sitePaths } from "@/content/navigation";
 
 const BASE_URL = "https://www.yuzhicloud.com";
 
-const paths = ["", "/products", "/services", "/industries", "/cases", "/about"];
+const paths = sitePaths;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

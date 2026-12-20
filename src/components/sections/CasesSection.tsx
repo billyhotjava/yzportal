@@ -60,7 +60,7 @@ export default function CasesSection() {
               <p className="text-muted text-sm leading-relaxed mb-6">
                 {t(`${c.key}.scenario`)}
               </p>
-              <div className="border-t border-white/10 pt-4 mt-auto">
+              <div className="border-t border-accent-blue/15 pt-4 mt-auto">
                 <span className="text-sm font-bold gradient-text">
                   {t(`${c.key}.${c.outcome}`)}
                 </span>

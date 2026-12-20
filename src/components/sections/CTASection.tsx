@@ -39,7 +39,7 @@ export default function CTASection() {
         >
           <Link
             href="#contact"
-            className="inline-block px-10 py-4 bg-accent-blue hover:bg-accent-purple rounded-full font-medium text-lg transition-colors"
+            className="inline-block px-10 py-4 bg-accent-blue hover:bg-accent-purple text-white rounded-full font-medium text-lg transition-colors"
           >
             {t("button")}
           </Link>

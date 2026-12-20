@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 72" fill="none"><g transform="translate(0 4)">
+  
+  
+  <defs><mask id="foresight-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="white"/><path d="M23 39L33 27L40 33L53 17" fill="none" stroke="black" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/><rect x="53" width="11" height="32" fill="black"/></mask></defs>
+  <g mask="url(#foresight-cut)"><path d="M5 31L24 5H44L59 22H50L41 12H27L13 31L27 50H41L52 36H61L44 57H24L5 31Z" fill="#146FBC"/>
+  <path d="M27 50H41L52 36H61L44 57H24L27 50Z" fill="#08759C"/></g>
+  <path d="M23 39L33 27L40 33L53 17" fill="none" stroke="#146FBC" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M53 11L59 17L53 23L47 17Z" fill="#D5A14B"/>
+</g><text x="80" y="40" font-family="Microsoft YaHei" font-weight="700" font-size="38" letter-spacing="1.5" fill="#183B56">煜知智能</text><text x="82" y="65" font-family="Arial" font-weight="700" font-size="19" letter-spacing="2.6" fill="#146FBC">yuzhicloud</text></svg>

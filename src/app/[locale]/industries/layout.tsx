@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getIndustryLabels } from "@/content/industry-plans";
 
 export async function generateMetadata({
   params,
@@ -7,8 +7,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "industries" });
-  return { title: t("sectionTitle"), description: t("sectionSubtitle") };
+  const c = getIndustryLabels(locale);
+  const title = locale === "en" ? "Industry Solutions" : "行业解决方案";
+  return { title: { absolute: `${title} | yuzhicloud` }, description: c.description, openGraph: { title, description: c.description } };
 }
 
 export default function IndustriesLayout({ children }: { children: React.ReactNode }) {

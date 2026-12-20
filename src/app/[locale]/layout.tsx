@@ -15,12 +15,12 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "hero" });
   return {
     title: {
-      default: "YZCloud",
-      template: `%s | YZCloud`,
+      default: locale === "en" ? "AI-native Software Engineering | yuzhicloud" : "煜知智能 · AI 原生研发，工程化交付",
+      template: `%s | yuzhicloud`,
     },
     description: t("subtitle"),
     openGraph: {
-      siteName: "YZCloud",
+      siteName: "yuzhicloud",
       type: "website",
     },
   };
@@ -44,7 +44,7 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <Header />
+      <Header key={locale} />
       <main>{children}</main>
       <Footer />
     </NextIntlClientProvider>

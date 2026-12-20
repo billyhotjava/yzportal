@@ -16,7 +16,7 @@ export default function IndustriesSection() {
   const locale = useLocale();
 
   return (
-    <section className="py-32 px-6">
+    <section className="py-20 px-6 md:py-24">
       <div className="max-w-7xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -59,22 +59,9 @@ export default function IndustriesSection() {
               <p className="text-muted text-sm leading-relaxed mb-6">
                 {t(`${industry.key}.description`)}
               </p>
-              <ul className="space-y-2 mt-auto">
-                {[0, 1, 2].map((j) => (
-                  <li
-                    key={j}
-                    className="flex items-start gap-2 text-sm text-muted"
-                  >
-                    <Icon
-                      name="check"
-                      className="w-4 h-4 mt-0.5 shrink-0 text-accent-green"
-                    />
-                    {t(`${industry.key}.scenarios.${j}`)}
-                  </li>
-                ))}
-              </ul>
+
               <Link
-                href={`/${locale}/industries`}
+                href={`/${locale}/industries/${industry.key}`}
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent-cyan hover:text-foreground transition-colors"
               >
                 {t("learnMore")}

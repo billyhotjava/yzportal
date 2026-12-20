@@ -63,9 +63,9 @@ function Nodes() {
       <bufferGeometry ref={geoRef} />
       <pointsMaterial
         size={0.06}
-        color="#8B5CF6"
+        color="#48A5E5"
         transparent
-        opacity={0.8}
+        opacity={0.65}
         sizeAttenuation
       />
     </points>
@@ -92,7 +92,7 @@ function Connections() {
   return (
     <lineSegments ref={ref}>
       <bufferGeometry ref={geoRef} />
-      <lineBasicMaterial color="#6366F1" transparent opacity={0.15} />
+      <lineBasicMaterial color="#7BBEEB" transparent opacity={0.2} />
     </lineSegments>
   );
 }

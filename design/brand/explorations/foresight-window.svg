@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Foresight window symbol</title>
+  <desc id="desc">An open blue window frames a rising angular data path ending in a small warm gold point.</desc>
+  <path d="M34 10H10V54H54V34" stroke="#146FBC" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M21 42L31 32L39 36L53 17" stroke="#146FBC" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+  <path d="M53 12L58 17L53 22L48 17Z" fill="#D5A14B"/>
+</svg>

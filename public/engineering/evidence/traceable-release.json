@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "curated-evidence-summary",
+  "id": "traceable-release",
+  "date": "2026-11-01",
+  "dateMeaning": "Date of the recorded scoped repair release",
+  "independentAudit": false,
+  "disclaimer": {
+    "zh": "本文件依据一次限定缺陷修复的内部交付记录精选、改写并脱敏，不是原始发布报告或第三方审计。结果仅对所列版本、服务与场景负责，不证明代码由 AI 编写的比例。",
+    "en": "This curated, redacted summary is based on internal delivery records for a scoped defect repair. It is not the original release report or an independent audit. Results apply only to the recorded revision, services and scenarios, and do not establish the proportion of code written by AI."
+  },
+  "sourceDescription": {
+    "zh": "2026-11-01 的正式构建、制品校验、部署后检查及真实浏览器验证记录。",
+    "en": "Formal build, artifact verification, post-deployment checks and real-browser validation records for the repair dated 2026-11-01."
+  },
+  "recordedFacts": {
+    "sourceCommit": "e598f10b62c4b2b2cb7d7cffe28b4692cbdbe268",
+    "buildPreflight": { "passed": 28, "failed": 0 },
+    "updatedServices": 2,
+    "artifactArchitecture": "linux/arm64",
+    "traceabilityChecks": [
+      "Clean source revision matched the recorded commit",
+      "Image revision metadata matched the source commit",
+      "Archived image metadata and archive checksums were checked",
+      "Running containers referenced the intended image IDs",
+      "The backend health endpoint returned HTTP 200 with status UP",
+      "The frontend returned HTTP 200 and its served page checksum matched the new image"
+    ],
+    "browserValidation": {
+      "realAuthenticatedSession": true,
+      "mockedApi": false,
+      "passedScenarios": 4,
+      "scenarios": [
+        "Successful sign-in",
+        "Existing model and shared-definition entries were distinguishable in the selected context",
+        "The source-object filter returned HTTP 200",
+        "Retained import content could be opened and its four fields inspected"
+      ]
+    },
+    "releaseBoundaries": {
+      "fullUpgradeBundleCreated": false,
+      "newBusinessImportOrBuildExecuted": false,
+      "manualBusinessDatabaseWrites": false,
+      "previousImageReferencesRetained": true,
+      "rollbackDrillExecuted": false,
+      "additionalDatabaseBackupCreated": false,
+      "fullOfflineBusinessAcceptanceEstablished": false
+    }
+  },
+  "caseStudy": {
+    "zh": {
+      "category": "发布与追踪",
+      "title": "把一次修复追踪到运行版本与真实页面",
+      "summary": "一次限定修复将源码提交、正式构建、镜像与归档校验、容器健康和真实浏览器检查串成同一交付记录，核对发布后的运行版本。",
+      "scope": "2026-11-01 的两项服务修复发布，仅验证约定的构建、部署和四个真实页面场景。",
+      "result": "记录显示 28 项正式构建预检通过、0 失败；两项服务完成更新，后端健康检查为 UP，四个真实浏览器场景通过。",
+      "limits": "依据内部交付记录精选整理，非第三方审计。未制作整套升级包，未执行新的业务导入或构建，也未完成完整离线业务验收。旧镜像与回退依据已保留，但未额外制作数据库备份或执行回退演练。",
+      "metrics": [
+        { "value": "28", "label": "通过的正式构建预检" },
+        { "value": "2", "label": "本次更新的服务" },
+        { "value": "4", "label": "通过的真实浏览器场景" }
+      ],
+      "steps": [
+        { "title": "锁定源码版本", "detail": "从已提交且干净的源码状态执行正式构建，将受测提交与产物版本关联。" },
+        { "title": "核对正式制品", "detail": "检查镜像内的源码修订、实际镜像 ID、归档内容与校验和，确认交付对象的一致性。" },
+        { "title": "核对部署结果", "detail": "确认运行容器使用本次镜像，并检查真实健康接口及前端页面文件的一致性。" },
+        { "title": "验证限定业务路径", "detail": "使用真实登录会话验证登录、目录区分、来源筛选和保留导入内容；接口未模拟，验收范围保持明确。" }
+      ],
+      "artifacts": [
+        { "label": "源码与制品关联", "detail": "受测提交为 e598f10b62c4b2b2cb7d7cffe28b4692cbdbe268；镜像修订信息与该提交核对一致。" },
+        { "label": "发布后核验", "detail": "运行镜像 ID、后端健康状态、前端响应与页面校验均记录在同一次发布检查中。" },
+        { "label": "页面与恢复边界", "detail": "四个真实浏览器场景有明确范围；保留旧制品及回退引用，回退演练仍未执行。" }
+      ]
+    },
+    "en": {
+      "category": "Release & Traceability",
+      "title": "Trace a Repair to Running Artifacts and Real Pages",
+      "summary": "A scoped repair linked its source revision, formal build, image and archive checks, container health and real-browser validation in one delivery record, checking the version actually running after release.",
+      "scope": "A two-service repair release dated 2026-11-01, limited to the recorded build, deployment and four real-browser scenarios.",
+      "result": "The record shows 28 passing build-preflight checks and no failures, two updated services, a backend health status of UP and four passing real-browser scenarios.",
+      "limits": "Curated from internal delivery records, not an independent audit. No full upgrade bundle, new business import/build or complete offline business acceptance was performed. Previous images and recovery references were retained, but no additional database backup or rollback drill was completed.",
+      "metrics": [
+        { "value": "28", "label": "Formal build-preflight checks passed" },
+        { "value": "2", "label": "Services updated in this repair" },
+        { "value": "4", "label": "Real-browser scenarios passed" }
+      ],
+      "steps": [
+        { "title": "Fix the Source Revision", "detail": "Run the formal build from committed, clean source and associate the tested revision with the artifacts." },
+        { "title": "Check Release Artifacts", "detail": "Compare image revision metadata, image IDs, archive contents and checksums to confirm artifact identity." },
+        { "title": "Check the Running Release", "detail": "Confirm that containers reference the intended images, then inspect actual health responses and frontend file consistency." },
+        { "title": "Validate Scoped User Paths", "detail": "Use a real signed-in session to check sign-in, directory distinctions, source filtering and retained import content, without mocked APIs or broader acceptance claims." }
+      ],
+      "artifacts": [
+        { "label": "Source-to-artifact Association", "detail": "The tested commit was e598f10b62c4b2b2cb7d7cffe28b4692cbdbe268; image revision metadata was checked against that revision." },
+        { "label": "Post-release Checks", "detail": "The running image IDs, backend health, frontend response and page checksum were recorded as part of the same release check." },
+        { "label": "Browser and Recovery Scope", "detail": "Four real-browser scenarios have a defined scope. Previous artifacts and rollback references were retained; a rollback drill was not performed." }
+      ]
+    }
+  }
+}

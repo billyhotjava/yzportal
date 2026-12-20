@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Insight horizon symbol</title>
+  <desc id="desc">A geometric blue lens surrounds a diamond iris, with a small gold point ahead on the right.</desc>
+  <path d="M7 32L23 15H41L57 32L41 49H23Z" stroke="#146FBC" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="2"/>
+  <path d="M32 23L41 32L32 41L23 32Z" fill="#146FBC"/>
+  <circle cx="48" cy="32" r="3.25" fill="#D5A14B"/>
+</svg>

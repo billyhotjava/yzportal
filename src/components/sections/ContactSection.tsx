@@ -57,10 +57,10 @@ export default function ContactSection() {
               </div>
             ))}
           </div>
-          <div className="mt-8 pt-8 border-t border-white/10 text-center">
+          <div className="mt-8 pt-8 border-t border-accent-blue/15 text-center">
             <a
               href={`mailto:${t("emailValue")}`}
-              className="inline-flex items-center gap-2 px-8 py-3 bg-accent-blue hover:bg-accent-purple rounded-full font-medium transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-accent-blue hover:bg-accent-purple text-white rounded-full font-medium transition-colors"
             >
               {t("action")}
               <Icon name="arrowRight" className="w-4 h-4" />
