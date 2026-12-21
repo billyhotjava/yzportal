@@ -1,41 +1,8 @@
 {
-  "engineeringProof": {
-    "eyebrow": "ENGINEERING IN PRACTICE",
-    "title": "Real products. Documented engineering.",
-    "description": "Dated records of architecture checks and actual releases show how our approach produces results with a clearly defined version and verification scope.",
-    "viewAll": "Explore engineering cases",
-    "viewCase": "Read the case and evidence",
-    "scopeLabel": "Verification scope",
-    "resultLabel": "Recorded result",
-    "evidenceNote": "Curated, sanitized summaries of existing engineering records. Findings apply to the versions and verification scope stated in each case."
-  },
-  "securityEntry": {
-    "eyebrow": "DATA & AI SECURITY",
-    "title": "Authorized data. Controlled execution. Traceable operations.",
-    "description": "See which access, execution and audit controls exist, where they apply, and what still needs work.",
-    "implementedLabel": "Implemented within defined scope",
-    "pendingLabel": "Integration still required",
-    "capabilitiesAction": "Explore the control scope",
-    "scopeNote": "Existing controls cover the stated entry points. Full agent integration and security acceptance remain separate work.",
-    "action": "Explore data & AI security",
-    "acceptanceAction": "View acceptance targets",
-    "productTitle": "Understand the data and AI security boundaries",
-    "productDescription": "Review data entry points, selected action checks and version records, alongside the work still needed for agents and model calls.",
-    "engineeringTitle": "Connect engineering discipline with runtime security",
-    "engineeringDescription": "Engineering defines how software is built. Runtime controls define which data and actions an agent may use."
-  },
   "nav": {
-    "home": "Home",
-    "products": "Products",
-    "services": "Services",
-    "industries": "Industries",
-    "cases": "Cases",
-    "about": "About",
     "contactUs": "Contact Us"
   },
   "hero": {
-    "claimNote": "100% covers our proprietary product code, excluding open-source frameworks and third-party dependencies. Our team owns requirements, architecture, review and acceptance.",
-    "scopeLink": "Scope of this claim",
     "eyebrow": "DTS / AI AGENT / FDE",
     "title": "Data as Assets, Business with Intelligence",
     "subtitle": "Data Governance · AI Agents · Full-Stack Consulting",
@@ -47,45 +14,6 @@
       "viewImage": "View larger image",
       "closeImage": "Close image",
       "imageNote": "Capability illustration · Demo data",
-      "architectureNav": "Architecture",
-      "scenariosNav": "Industry Scenarios",
-      "overviewDetail": "DTS serves IT leaders coordinating data initiatives, engineers and stewards responsible for data development and governance, and business teams working with operational metrics. It brings data sources, business definitions, models and analytical content into a common structure, helping teams establish origins, align metric definitions, understand relationships and bring knowledge into analysis. With scenario planning and implementation support, organizations can start from a specific business question and build data assets that are easier to manage, understand and reuse.",
-      "overviewCaption": "DTS product workspace and module relationships",
-      "values": [
-        {
-          "title": "A Shared Data Language",
-          "description": "Connect technical fields with business meaning through data standards, models and metric definitions, giving teams a common basis for discussion."
-        },
-        {
-          "title": "Understand Data Relationships",
-          "description": "Use asset catalogs, column lineage and analysis dependencies to understand origins, ownership and the potential impact of changes."
-        },
-        {
-          "title": "Extend Around Business Needs",
-          "description": "Combine the data platform, AI analysis, knowledge workspace and industry applications to build capabilities around practical business scenarios."
-        }
-      ],
-      "architectureTitle": "A Modular Architecture for Data and Business",
-      "architectureDescription": "DTS organizes industry applications, AI and knowledge, data capabilities and delivery foundations into modules with clear responsibilities. APIs and versioned capability packs connect them, allowing implementation scope to reflect data environments, business goals and deployment requirements.",
-      "architectureLayers": {
-        "application": "Industry Applications & Business Scenarios",
-        "intelligence": "AI Analysis & Enterprise Knowledge",
-        "data": "Data Platform, Metrics & Analytics",
-        "foundation": "Identity, Access, Delivery & Operations"
-      },
-      "applicationExamples": "Business Analysis · Project Management · Equipment Data · Research Knowledge",
-      "architectureCaption": "An illustration of the DTS capability architecture. Module selection, integration and deployment scope are defined in the project plan.",
-      "stackIntroduction": "Data engineers manage sources and models. Data stewards maintain standards and quality rules. Business teams explore agreed metrics.",
-      "capabilityDetails": [
-        "For data engineers and administrators: start from the ingestion overview, choose a database, API or file source, configure the task, then inspect metadata and execution status. The resulting source and ingestion records provide a reference for modeling and troubleshooting.",
-        "For data architects and developers: move from business domains and warehouse planning into the modeling workspace, define facts, dimensions and fields, associate standards and develop SQL. Model definitions and implementation settings establish a structure for subsequent validation and analysis.",
-        "For data stewards and asset owners: locate an asset in the catalog, maintain its standards, ownership and quality rules, then examine lineage and downstream impact. Searchable metadata, governance settings and access records help users assess whether data fits their intended use.",
-        "For analysts and business managers: confirm metric definitions and available datasets, then select dimensions, apply filters and compose analytical cards and dashboards. Reusable definitions and visual content give teams a common reference for exploring a business question.",
-        "For application and data service developers: maintain a data API definition, associate its dataset and review the path, method, status and usage policies. Clear service configuration and interface information support application integration and subsequent testing.",
-        "For operations teams, security administrators and task owners: open an instance from the execution overview, inspect logs, alerts and audit information, then handle retries or backfills within granted permissions. Task status and operation records support maintenance and incident review."
-      ],
-      "scenariosTitle": "Build Around Industry Questions",
-      "scenariosDescription": "Three application directions, tailored to available data and project scope.",
       "scenarios": [
         {
           "title": "Research: Projects & Funding",
@@ -114,80 +42,10 @@
             "Operating documents and knowledge retrieval"
           ]
         }
-      ],
-      "deliveryTitle": "Turn Capabilities into a Defined Implementation",
-      "deliveryDescription": "FDE consulting and implementation services align the solution with business questions, data availability and deployment requirements. Each stage checks agreed assets, configuration and application content, then equips the enterprise team to use and maintain them.",
-      "deliverySteps": [
-        {
-          "title": "Business & Data Discovery",
-          "description": "Identify users, key questions, source systems and data permissions. Define the scope, metric definitions and stage acceptance criteria."
-        },
-        {
-          "title": "Configuration & Implementation",
-          "description": "Configure ingestion, models, governance and analysis, integrate required business APIs and check each stage against the available data."
-        },
-        {
-          "title": "Verification & Knowledge Transfer",
-          "description": "Review functionality and user workflows against agreed scenarios, prepare configuration and operating guides, and establish training and maintenance practices."
-        }
-      ],
-      "agentDetail": "DTS Studio connects a conversational interface with language models, retrieval and analytical tools for teams analyzing data in its business context. Business semantics, metric definitions and knowledge can help develop an analytical approach or query draft. Capability pack management and dependency versions provide traceability, while the responsible services enforce permissions for data access and business operations.",
-      "agentCaption": "An illustration of AI-assisted analysis, linking business questions, knowledge retrieval, analytical tools and answer provenance.",
-      "analyticsDetail": "Data Intelligence Analytics helps analysts and managers explore available datasets using shared metrics. Users select dimensions, metrics and filters, then organize results into analytical cards, dashboards or business cockpits. Business definitions and data relationships help different teams understand the context and scope of each analysis.",
-      "analyticsCaption": "An illustration of self-service analysis and business dashboards. Values are demonstration data and do not represent a customer's operations.",
-      "knowledgeTitle": "Make Enterprise Knowledge Searchable and Maintainable",
-      "knowledgeDescription": "DTS Wiki gives business and technical teams a workspace for policies, business definitions, product documentation and project materials. Spaces and pages organize content; Markdown editing, full-text search, version history and access controls support maintenance. Git document synchronization brings version-controlled material into a shared reading experience for collaboration and reuse.",
-      "knowledgeCaption": "An illustration of knowledge spaces and document versions, showing how teams organize, find and maintain information.",
-      "engineeringTitle": "AI-written. Delivered through engineering discipline.",
-      "engineeringDescription": "Requirements, architecture, agile tasks and quality checks guide product development. Explore our approach and engineering cases with explicit dates and verification scope.",
-      "engineeringCta": "Our engineering approach",
-      "engineeringCasesCta": "Engineering cases"
+      ]
     },
     "dtsDetails": {
-      "title": "Bring Data and Business Knowledge into Every Decision",
-      "description": "DTS brings data engineering, analytics, AI tools and enterprise knowledge together. Teams can combine the modules around a defined business task.",
-      "explore": "Explore the Data Platform",
-      "contact": "Request a Demo",
-      "flowTitle": "From business data to decision support",
-      "steps": [
-        "Connect business data",
-        "Govern data assets",
-        "Combine analysis and knowledge",
-        "Support business decisions"
-      ],
-      "flowNote": "Combine platform capabilities around business goals, with shared meaning across data, knowledge and applications.",
-      "modulesTitle": "Five Modules, Working Together",
-      "modules": [
-        {
-          "name": "DTS STACK",
-          "title": "Data Platform",
-          "description": "Bring business data together through ingestion, warehouse modeling, governance, asset management, metrics and BI analysis."
-        },
-        {
-          "name": "DTS STUDIO",
-          "title": "AI Analysis & Orchestration",
-          "description": "Connect language models, retrieval and analytical tools. Agent orchestration and conversational analysis help teams explore business questions and data."
-        },
-        {
-          "name": "DTS APP STACK",
-          "title": "Industry Applications",
-          "description": "Organize applications, domain models and knowledge assets around specific workflows, extending platform capabilities to fit your business."
-        },
-        {
-          "name": "DTS WIKI",
-          "title": "Knowledge Workspace",
-          "description": "Capture knowledge in spaces and versioned pages, with Markdown, full-text search, access controls and Git document synchronization."
-        },
-        {
-          "name": "DTS INFRA",
-          "title": "Deployment & Operations",
-          "description": "Installation orchestration, Kubernetes deployment, offline delivery and artifact verification support enterprise deployment and operations."
-        }
-      ],
-      "extensionTitle": "Versioned Capability Packs",
-      "extensionDescription": "Package domain assets and configuration with the Pack protocol. Offline validation, version management and runtime loading provide a shared contract for industry extensions.",
       "stackTitle": "Six Core Data Platform Capabilities",
-      "stackDescription": "Manage sources, models, quality rules, metrics and data services in one data platform.",
       "capabilities": [
         {
           "title": "Multi-source Ingestion",
@@ -249,8 +107,7 @@
             "Centralized identity and granular permissions"
           ]
         }
-      ],
-      "stackNote": "Capabilities can be deployed in combinations that fit the data environment and business requirements. Deployment options can be reviewed during a product demonstration."
+      ]
     },
     "sectionTitle": "Products",
     "headline": "Data Platform and Intelligent Application Products",
@@ -260,7 +117,6 @@
   "services": {
     "sectionTitle": "Services",
     "headline": "Consulting, Implementation and Training",
-    "sectionSubtitle": "FDE full-stack digital consulting, platform implementation and training services covering planning, delivery and operations.",
     "cta": "Explore consulting",
     "fde": {
       "title": "FDE Full-Stack Digital Consulting",
@@ -284,7 +140,6 @@
   "industries": {
     "sectionTitle": "Industries",
     "headline": "Data and AI Solutions for Key Industries",
-    "sectionSubtitle": "Data governance and AI solutions for energy, research institutes and manufacturing.",
     "learnMore": "Learn more",
     "energy": {
       "title": "Energy",
